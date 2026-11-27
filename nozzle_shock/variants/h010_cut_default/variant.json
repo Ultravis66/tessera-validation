@@ -1,0 +1,10 @@
+{
+ "variant": "h010_cut_default",
+ "meshPath": "cut cells",
+ "twoD": false,
+ "geometry": "geometry_32ad7bb62498.fms.gz",
+ "cells": 57902,
+ "status": "PASS",
+ "stages": false,
+ "note": "cells 10 mm, inviscid, cut cells with the defaults of 2026-11-21 (small cells merged at 0.2 of their grid cell, edges recovered, grid shifted)"
+}

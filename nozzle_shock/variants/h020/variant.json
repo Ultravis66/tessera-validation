@@ -1,0 +1,10 @@
+{
+ "variant": "h020",
+ "meshPath": "snapped",
+ "twoD": false,
+ "geometry": "geometry_32ad7bb62498.fms.gz",
+ "cells": 5040,
+ "status": "PASS",
+ "stages": false,
+ "note": "cells 20 mm (10 across the throat)"
+}

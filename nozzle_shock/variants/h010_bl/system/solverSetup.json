@@ -1,0 +1,232 @@
+{
+ "boundaries": {
+  "inlet": {
+   "T0": 300.0,
+   "intensity": 0.02,
+   "lengthScale": 0.014,
+   "p0": 200000.0,
+   "role": "totalPressureInlet"
+  },
+  "outlet": {
+   "T": 300.0,
+   "p": 141140.0,
+   "role": "pressureOutlet"
+  },
+  "wall": {
+   "role": "wall"
+  }
+ },
+ "initial": {
+  "T": 300.0,
+  "U": [
+   50.0,
+   0.0,
+   0.0
+  ],
+  "intensity": 0.05,
+  "p": 141140.0,
+  "potentialFlow": false,
+  "referenceSpeed": 0.0,
+  "viscosityRatio": 10.0
+ },
+ "manualFiles": [],
+ "monitors": {
+  "dragDirection": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "flowRates": true,
+  "forceOrigin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "forcePatches": [],
+  "liftDirection": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "pressurePatches": [],
+  "referenceArea": 1.0,
+  "referenceLength": 1.0,
+  "yPlus": true
+ },
+ "numerics": {
+  "accuracy": "balanced",
+  "cflMax": 100.0,
+  "cflMin": 1.0,
+  "cflTarget": 20.0,
+  "densityFlux": "central",
+  "densityMachRef": 0.0,
+  "densityStepping": "explicit",
+  "gradient": "auto",
+  "gradientLimiter": 1.0,
+  "nonOrthCorrectors": -1,
+  "outerCorrectors": 1,
+  "pressureCorrectors": 2,
+  "pseudoCo": 0.5,
+  "pseudoCoMax": 0.0,
+  "pseudoRampAfter": 200,
+  "relaxP": 0.3,
+  "relaxTurbulence": 0.7,
+  "relaxU": 0.7,
+  "residualTarget": 1e-05,
+  "timeScheme": "Euler"
+ },
+ "physics": {
+  "Cp": 1005.0,
+  "Pr": 0.71,
+  "bodyAngularVelocity": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bodyAxes": "global",
+  "bodyAxesOrigin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bodyAxesX": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "bodyAxesY": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "bodyCentre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bodyDamper": 0.0,
+  "bodyDensity": 0.0,
+  "bodyFreeX": true,
+  "bodyFreeY": true,
+  "bodyFreeZ": true,
+  "bodyGravity": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bodyInertia": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "bodyInertiaProducts": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bodyInner": 0.0,
+  "bodyKind": "walls",
+  "bodyMass": 1.0,
+  "bodyMotion": false,
+  "bodyOuter": 0.0,
+  "bodyPatches": [],
+  "bodyRemesh": true,
+  "bodyRemeshAngle": 25.0,
+  "bodyRemeshTravel": 0.0,
+  "bodyRestraints": false,
+  "bodySpringAnchor": null,
+  "bodySpringAttach": null,
+  "bodySpringDamping": 0.0,
+  "bodySpringRestLength": 0.0,
+  "bodySpringStiffness": 0.0,
+  "bodyState": null,
+  "bodyTest": false,
+  "bodyTurnDamper": 0.0,
+  "bodyTurnSpringDamping": 0.0,
+  "bodyTurnSpringStiffness": 0.0,
+  "bodyTurnX": true,
+  "bodyTurnY": true,
+  "bodyTurnZ": true,
+  "bodyVelocity": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "densityLaw": "perfectGas",
+  "flow": "supersonic",
+  "fluid": "air",
+  "inviscid": false,
+  "molWeight": 28.96,
+  "mu": 1.81e-05,
+  "remeshInterval": 0.0,
+  "rho": 1.225,
+  "rotation": false,
+  "rotationAmplitude": 10.0,
+  "rotationAxes": "global",
+  "rotationAxesOrigin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotationAxesX": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "rotationAxesY": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "rotationAxis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "rotationDamping": 0.0,
+  "rotationFrequency": 1.0,
+  "rotationInertia": 0.01,
+  "rotationMethod": "frame",
+  "rotationMotion": "steady",
+  "rotationOrigin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotationPatches": [],
+  "rotationRpm": 0.0,
+  "rotationTravel": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotationTravelAmplitude": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotationTravelFrequency": 0.0,
+  "rotationZone": "all",
+  "time": "steady",
+  "transonic": false,
+  "turbulence": "kOmegaSST",
+  "viscosityLaw": "constant"
+ },
+ "run": {
+  "adjustTimeStep": true,
+  "cores": 16,
+  "deltaT": 0.001,
+  "endTime": 1.0,
+  "iterations": 8000,
+  "keepLast": 0,
+  "maxCo": 1.0,
+  "steadyBand": 0.05,
+  "steadyStop": true,
+  "steadyWindow": 300,
+  "writeEvery": 8000,
+  "writeFormat": "binary",
+  "writeInterval": 0.1
+ },
+ "solids": {},
+ "version": 1
+}

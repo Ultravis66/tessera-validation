@@ -1,0 +1,10 @@
+{
+ "variant": "h010_cut_m10",
+ "meshPath": "cut cells",
+ "twoD": false,
+ "geometry": "geometry_32ad7bb62498.fms.gz",
+ "cells": 58971,
+ "status": "MISS",
+ "stages": false,
+ "note": "cells 10 mm, inviscid, cut cells, no cell under 0.1 of its largest neighbour (compare h010)"
+}

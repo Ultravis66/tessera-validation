@@ -1,0 +1,66 @@
+{
+ "variant": "h0075_bl",
+ "note": "cells 7.5 mm, no-slip walls, k-omega SST: offset layers, 12 layers, first cell 0.15 mm (centre at y+ about 70), ratio 1.3 (stack 11.2 mm)",
+ "started": "2026-11-26 03:43:54",
+ "cores": 16,
+ "surfaceChecks": {
+  "openEdges": 0,
+  "nonManifoldEdges": 0,
+  "degenerateTriangles": 0,
+  "duplicateTriangles": 0
+ },
+ "mesh": "PASS cells=347793 maxSkew=3.4896379 skewFaces=0 maxNonOrtho=75.660615 severe70=31 qualityPasses=1 time=0:05.53 memKB=583192",
+ "meshSeconds": 15.5,
+ "cells": 347793,
+ "maxSkewness": 3.4896379,
+ "maxNonOrtho": 75.660615,
+ "setupProblems": [],
+ "solveSeconds": 2831.3,
+ "solverExit": 0,
+ "converged": false,
+ "steps": 12000,
+ "finalResiduals": {
+  "U": 0.0002978886,
+  "rho": 0.0,
+  "e": 0.00036723003,
+  "omega": 4.8980146e-06,
+  "k": 2.13055e-05
+ },
+ "time": "12000",
+ "results": {
+  "mass_flow": 12.606964088999998,
+  "shock_area_ratio": 1.2972759202154338,
+  "exit_p_over_p0": 0.7057000000000001
+ },
+ "comparison": [
+  {
+   "quantity": "mass_flow",
+   "value": 12.606964088999998,
+   "expected": 14.660903834845811,
+   "unit": "kg/s",
+   "error": -0.14009639303165203,
+   "tolerance": 0.015,
+   "ok": 0.0
+  },
+  {
+   "quantity": "shock_area_ratio",
+   "value": 1.2972759202154338,
+   "expected": 1.5,
+   "unit": "-",
+   "error": -0.13514938652304412,
+   "tolerance": 0.04,
+   "ok": false
+  },
+  {
+   "quantity": "exit_p_over_p0",
+   "value": 0.7057000000000001,
+   "expected": 0.7057,
+   "unit": "-",
+   "error": 1.573222367330532e-16,
+   "tolerance": 0.01,
+   "ok": true
+  }
+ ],
+ "status": "MISS",
+ "seconds": 2848.0
+}

@@ -1,0 +1,10 @@
+{
+ "variant": "h010_cut",
+ "meshPath": "cut cells",
+ "twoD": false,
+ "geometry": "geometry_32ad7bb62498.fms.gz",
+ "cells": 57902,
+ "status": "PASS",
+ "stages": false,
+ "note": "cells 10 mm, inviscid, cut cells with edges recovered (compare h010); 20 000 iterations: at 5 000 the mass flow was still swinging between 2 and 20 kg/s"
+}

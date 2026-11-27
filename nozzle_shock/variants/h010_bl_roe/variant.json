@@ -1,0 +1,10 @@
+{
+ "variant": "h010_bl_roe",
+ "meshPath": "offset layers",
+ "twoD": false,
+ "geometry": "geometry_32ad7bb62498.fms.gz",
+ "cells": 172959,
+ "status": "INFO",
+ "stages": false,
+ "note": "cells 10 mm, no-slip walls, k-omega SST: offset layers, 12 layers, first cell 0.2 mm (centre at y+ about 90), ratio 1.3 (stack 14.9 mm); face flux Roe (densityFluid)"
+}

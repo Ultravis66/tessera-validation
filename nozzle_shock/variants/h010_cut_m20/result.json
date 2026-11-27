@@ -1,0 +1,64 @@
+{
+ "variant": "h010_cut_m20",
+ "note": "cells 10 mm, inviscid, cut cells, no cell under 0.2 of its largest neighbour (compare h010)",
+ "started": "2026-11-26 04:37:42",
+ "cores": 16,
+ "surfaceChecks": {
+  "openEdges": 0,
+  "nonManifoldEdges": 0,
+  "degenerateTriangles": 0,
+  "duplicateTriangles": 0
+ },
+ "mesh": "PASS cells=57902 maxSkew=3.1963116 skewFaces=0 maxNonOrtho=73.281323 severe70=11 qualityPasses=1 time=0:01.55 memKB=225580",
+ "meshSeconds": 6.8,
+ "cells": 57902,
+ "maxSkewness": 3.1963116,
+ "maxNonOrtho": 73.281323,
+ "setupProblems": [],
+ "solveSeconds": 75.3,
+ "solverExit": 0,
+ "converged": false,
+ "steps": 5000,
+ "finalResiduals": {
+  "U": 0.0,
+  "rho": 0.0,
+  "e": 0.0
+ },
+ "time": "5000",
+ "results": {
+  "mass_flow": 14.623636086,
+  "shock_area_ratio": 1.4992072934797314,
+  "exit_p_over_p0": 0.7056999999999997
+ },
+ "comparison": [
+  {
+   "quantity": "mass_flow",
+   "value": 14.623636086,
+   "expected": 14.660903834845811,
+   "unit": "kg/s",
+   "error": -0.002541981672182758,
+   "tolerance": 0.015,
+   "ok": 1.0
+  },
+  {
+   "quantity": "shock_area_ratio",
+   "value": 1.4992072934797314,
+   "expected": 1.5,
+   "unit": "-",
+   "error": -0.0005284710135124252,
+   "tolerance": 0.04,
+   "ok": true
+  },
+  {
+   "quantity": "exit_p_over_p0",
+   "value": 0.7056999999999997,
+   "expected": 0.7057,
+   "unit": "-",
+   "error": -4.719667101991596e-16,
+   "tolerance": 0.01,
+   "ok": true
+  }
+ ],
+ "status": "PASS",
+ "seconds": 82.5
+}

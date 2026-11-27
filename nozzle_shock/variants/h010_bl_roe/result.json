@@ -1,0 +1,69 @@
+{
+ "variant": "h010_bl_roe",
+ "note": "cells 10 mm, no-slip walls, k-omega SST: offset layers, 12 layers, first cell 0.2 mm (centre at y+ about 90), ratio 1.3 (stack 14.9 mm); face flux Roe (densityFluid)",
+ "started": "2026-11-27 17:39:58",
+ "cores": 16,
+ "surfaceChecks": {
+  "openEdges": 0,
+  "nonManifoldEdges": 0,
+  "degenerateTriangles": 0,
+  "duplicateTriangles": 0
+ },
+ "mesh": "PASS cells=172959 maxSkew=3.366096 skewFaces=0 maxNonOrtho=79.997307 severe70=22 qualityPasses=1 time=0:03.14 memKB=344340",
+ "meshSeconds": 7.8,
+ "cells": 172959,
+ "maxSkewness": 3.366096,
+ "maxNonOrtho": 79.997307,
+ "setupProblems": [],
+ "records": {},
+ "solveSeconds": 1108.6,
+ "solverExit": 0,
+ "converged": true,
+ "stoppedSteady": "the monitored values changed by less than 0.05 % over the last 300 iterations (most: flow through outlet, 0.0382 %; iteration 7411)",
+ "steps": 7413,
+ "finalResiduals": {
+  "U": 0.00013216658,
+  "rho": 0.0,
+  "e": 5.7342441e-05,
+  "omega": 1.4093077e-05,
+  "k": 0.00010416781
+ },
+ "time": "7413",
+ "results": {
+  "mass_flow": 14.997721187,
+  "shock_area_ratio": 1.1540065041832426,
+  "exit_p_over_p0": 0.7057000000000001
+ },
+ "comparison": [
+  {
+   "quantity": "mass_flow",
+   "value": 14.997721187,
+   "expected": 14.660903834845811,
+   "unit": "kg/s",
+   "error": 0.022973846356842343,
+   "tolerance": 0.015,
+   "ok": 0.0
+  },
+  {
+   "quantity": "shock_area_ratio",
+   "value": 1.1540065041832426,
+   "expected": 1.5,
+   "unit": "-",
+   "error": -0.23066233054450494,
+   "tolerance": 0.04,
+   "ok": false
+  },
+  {
+   "quantity": "exit_p_over_p0",
+   "value": 0.7057000000000001,
+   "expected": 0.7057,
+   "unit": "-",
+   "error": 1.573222367330532e-16,
+   "tolerance": 0.01,
+   "ok": true
+  }
+ ],
+ "status": "INFO",
+ "verdictReason": "no-slip walls against an inviscid reference: the boundary layer moves the shock, so the shock position has no reference to be judged against here; shown without a verdict",
+ "seconds": 1117.3
+}
