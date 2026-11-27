@@ -7,7 +7,7 @@ Cylinder, Re 40
 Cylinder, Re 100 (vortex shedding)
 Sphere, Re 100
 NACA 0012, Re 1000 (not run yet)
-NACA 0012, Re 6 million sweep
+[NACA 0012, Re 6 million, k-omega SST](naca0012/): lift +4.3 %, drag +1.0 % against the measurements at 10 degrees
 Venturi, subsonic
 Nozzle with a normal shock
 Mach 2 compression ramp

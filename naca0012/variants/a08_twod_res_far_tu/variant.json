@@ -1,0 +1,10 @@
+{
+ "variant": "a08_twod_res_far_tu",
+ "meshPath": "2D",
+ "twoD": true,
+ "geometry": "geometry_243196bf0781.fms.gz",
+ "cells": 57273,
+ "status": "MISS",
+ "stages": false,
+ "note": "as a08_twod_res_far with the TMR inflow turbulence (0.052 %, eddy viscosity ratio 0.009); fields kept"
+}

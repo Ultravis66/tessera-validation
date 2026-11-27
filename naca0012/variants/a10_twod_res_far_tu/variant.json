@@ -1,0 +1,10 @@
+{
+ "variant": "a10_twod_res_far_tu",
+ "meshPath": "2D",
+ "twoD": true,
+ "geometry": "geometry_2eb0c9e83b7e.fms.gz",
+ "cells": 57559,
+ "status": "PASS",
+ "stages": false,
+ "note": "10 degrees, as a08_twod_res_far_tu: the TMR angle itself; fields kept"
+}

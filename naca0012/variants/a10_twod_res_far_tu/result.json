@@ -1,0 +1,58 @@
+{
+ "variant": "a10_twod_res_far_tu",
+ "note": "10 degrees, as a08_twod_res_far_tu: the TMR angle itself; fields kept",
+ "started": "2026-11-27 14:47:31",
+ "cores": 1,
+ "surfaceChecks": {
+  "openEdges": 738,
+  "nonManifoldEdges": 0,
+  "degenerateTriangles": 0,
+  "duplicateTriangles": 0
+ },
+ "mesh": "PASS cells=57559 maxSkew=1.4988261 skewFaces=0 maxNonOrtho=39.836577 severe70=0 qualityPasses=0 time=0:04.59 memKB=179528",
+ "meshSeconds": 7.4,
+ "cells": 57559,
+ "maxSkewness": 1.4988261,
+ "maxNonOrtho": 39.836577,
+ "setupProblems": [],
+ "records": {},
+ "solveSeconds": 212.2,
+ "solverExit": 0,
+ "converged": true,
+ "stoppedSteady": "the monitored values changed by less than 0.05 % over the last 300 iterations (most: force y, 0.0421 %; iteration 1667)",
+ "steps": 1669,
+ "finalResiduals": {
+  "U": 3.5374966e-06,
+  "p": 8.1239878e-05,
+  "omega": 4.939034e-07,
+  "k": 7.8942826e-08
+ },
+ "time": "1669",
+ "results": {
+  "Cl": 1.10887525538664,
+  "Cd": 0.011812100515346494,
+  "Cl_swing": 0.00017992266469879503
+ },
+ "comparison": [
+  {
+   "quantity": "Cl",
+   "value": 1.10887525538664,
+   "expected": 1.0628,
+   "unit": "-",
+   "error": 0.043352705482348444,
+   "tolerance": 0.05,
+   "ok": true
+  },
+  {
+   "quantity": "Cd",
+   "value": 0.011812100515346494,
+   "expected": 0.01169,
+   "unit": "-",
+   "error": 0.010444868720829161,
+   "tolerance": 0.1,
+   "ok": true
+  }
+ ],
+ "status": "PASS",
+ "seconds": 221.3
+}

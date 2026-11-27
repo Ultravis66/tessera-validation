@@ -1,0 +1,61 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      k;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 29.47261974177426;
+boundaryField
+{
+    bottom
+    {
+        type            symmetry;
+    }
+    inlet
+    {
+        type            turbulentIntensityKineticEnergyInlet;
+        intensity       0.00052;
+        value           uniform 29.47261974177426;
+    }
+    lower
+    {
+        type            kqRWallFunction;
+        value           uniform 29.47261974177426;
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 29.47261974177426;
+        value           uniform 29.47261974177426;
+    }
+    top
+    {
+        type            symmetry;
+    }
+    upper
+    {
+        type            kqRWallFunction;
+        value           uniform 29.47261974177426;
+    }
+    bottomEmptyFaces
+    {
+        type            empty;
+    }
+    topEmptyFaces
+    {
+        type            empty;
+    }
+}
+
+// ************************************************************************* //

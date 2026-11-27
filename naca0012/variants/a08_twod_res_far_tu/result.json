@@ -1,0 +1,57 @@
+{
+ "variant": "a08_twod_res_far_tu",
+ "note": "as a08_twod_res_far with the TMR inflow turbulence (0.052 %, eddy viscosity ratio 0.009); fields kept",
+ "started": "2026-11-27 14:47:31",
+ "cores": 1,
+ "surfaceChecks": {
+  "openEdges": 738,
+  "nonManifoldEdges": 0,
+  "degenerateTriangles": 0,
+  "duplicateTriangles": 0
+ },
+ "mesh": "PASS cells=57273 maxSkew=1.9451939 skewFaces=0 maxNonOrtho=36.356312 severe70=0 qualityPasses=0 time=0:04.99 memKB=171244",
+ "meshSeconds": 7.4,
+ "cells": 57273,
+ "maxSkewness": 1.9451939,
+ "maxNonOrtho": 36.356312,
+ "setupProblems": [],
+ "records": {},
+ "solveSeconds": 620.9,
+ "solverExit": 0,
+ "converged": false,
+ "steps": 5000,
+ "finalResiduals": {
+  "U": 2.5375223e-05,
+  "p": 0.00029952217,
+  "omega": 5.0865307e-07,
+  "k": 1.3691816e-06
+ },
+ "time": "5000",
+ "results": {
+  "Cl": 0.9310212628256966,
+  "Cd": 0.008575325861824188,
+  "Cl_swing": 0.0010649856888103049
+ },
+ "comparison": [
+  {
+   "quantity": "Cl",
+   "value": 0.9310212628256966,
+   "expected": 0.8589,
+   "unit": "-",
+   "error": 0.08396933615752315,
+   "tolerance": 0.05,
+   "ok": false
+  },
+  {
+   "quantity": "Cd",
+   "value": 0.008575325861824188,
+   "expected": 0.00999,
+   "unit": "-",
+   "error": -0.14160902284042165,
+   "tolerance": 0.1,
+   "ok": false
+  }
+ ],
+ "status": "MISS",
+ "seconds": 630.1
+}

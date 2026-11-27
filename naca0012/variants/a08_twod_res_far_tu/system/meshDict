@@ -1,0 +1,75 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      meshDict;
+}
+
+surfaceFile     "constant/geometry.fms";
+maxCellSize     1.6;
+localRefinement
+{
+    upper
+    {
+        cellSize                0.0078125;
+        refinementThickness     0.03;
+    }
+    lower
+    {
+        cellSize                0.0078125;
+        refinementThickness     0.03;
+    }
+}
+
+objectRefinements
+{
+    nose
+    {
+        type                    box;
+        cellSize                0.00390625;
+        centre                  ( 0.05 0.03 0.05 );
+        lengthX                 0.16;
+        lengthY                 0.24;
+        lengthZ                 0.4;
+    }
+    wake
+    {
+        type                    box;
+        cellSize                0.025;
+        centre                  ( 1.2 -0.1 0.05 );
+        lengthX                 2.6;
+        lengthY                 0.6;
+        lengthZ                 0.4;
+    }
+    slab
+    {
+        type                    box;
+        cellSize                0.1;
+        centre                  ( 2.0 0.0 0.05 );
+        lengthX                 20.0;
+        lengthY                 16.0;
+        lengthZ                 0.4;
+    }
+}
+
+boundaryLayers
+{
+    patchBoundaryLayers
+    {
+        upper
+        {
+            nLayers                 20;
+            thicknessRatio          1.3;
+            maxFirstLayerThickness  1e-05;
+        }
+        lower
+        {
+            nLayers                 20;
+            thicknessRatio          1.3;
+            maxFirstLayerThickness  1e-05;
+        }
+    }
+}
+
