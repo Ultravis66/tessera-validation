@@ -1,15 +1,85 @@
 # NACA 0012 airfoil, Re 6 million, k-omega SST
 
-A NACA 0012 section at a Reynolds number of 6 million, fully turbulent, steady, k-omega SST, with the boundary
-layer resolved down to the wall. The mesh is Tessera's 2D mesher; the flow is OpenFOAM 14
-(`incompressibleFluid`), set up by Tessera's solver setup with its defaults.
+A NACA 0012 section at a Reynolds number of 6 million, fully turbulent, steady, k-omega SST, against the
+wind-tunnel measurements of Ladson (NASA TM 4074). Two set-ups:
 
-**Result at 10 degrees: lift +4.3 %, drag +1.0 % against the wind-tunnel measurements. Within the tolerances
-(lift 5 %, drag 10 %).** At 8 degrees the same set-up misses: lift +8.4 %, drag −14.2 % (see *Results*).
+- **3D mesher** (Tessera's main path), a thin slab with symmetry faces, wall functions: an angle sweep from 0 to
+  12 degrees with two layer methods, and every layer method compared at 8 degrees.
+- **2D mesher** with the boundary layer resolved down to the wall, at 8 and 10 degrees.
 
-![Pressure around the section at 10 degrees](images/pressure.png)
+Tolerances, fixed before the runs: lift 5 %, drag 10 % (at 0 degrees the lift is compared absolutely, within 0.03).
 
-## The case
+| Set-up | 0° | 4° | 8° | 10° | 12° |
+|---|---|---|---|---|---|
+| 3D, cut cells, legacy-enhanced layers | **pass** | lift +7.8 %, drag +5.1 % | **pass**: lift +1.4 %, drag +0.8 % | lift +3.6 %, drag +12.4 % | lift −0.9 %, drag +36 % |
+| 3D, offset layers | **pass**: lift 0.000, drag −0.3 % | lift +8.2 %, drag +7.0 % | lift +6.0 %, drag +10.9 % | lift +7.0 %, drag +12.7 % | lift +11.8 %, drag +15.3 % |
+| 2D, wall-resolved | | | lift +8.4 %, drag −14.2 % | **pass**: lift +4.3 %, drag +1.0 % | |
+
+The honest summary: **no set-up passes over the whole range yet.** Both 3D layer methods are close up to
+10 degrees, typically within 4 to 8 % in lift and 1 to 13 % in drag, and each passes at some angles.
+
+## 3D mesher: the angle sweep
+
+The 3D cases are a slab 0.4 chords thick with symmetry faces, the domain 8 chords upstream and to each side and
+12 downstream (small: expect a few per cent on lift from that alone), sharp trailing edge, surface cells 1/64 of
+the chord (1/128 round the nose), wall functions with the first cell about 0.1 to 0.4 mm from the wall.
+About 370 000 to 440 000 cells; each angle takes 5 to 20 minutes on 16 cores.
+
+| Angle | Lift measured | Drag measured | Cut cells, legacy enhanced: lift / drag | Offset layers: lift / drag |
+|---|---|---|---|---|
+| 0° | 0.000 | 0.00808 | 0.007 / 0.00777 (−3.8 %) **pass** | 0.0001 / 0.00806 (−0.3 %) **pass** |
+| 4° | 0.4283 | 0.00838 | 0.4618 (+7.8 %) / 0.00881 (+5.1 %) | 0.4634 (+8.2 %) / 0.00897 (+7.0 %) |
+| 8° | 0.8589 | 0.00999 | 0.8710 (+1.4 %) / 0.01007 (+0.8 %) **pass** | 0.9106 (+6.0 %) / 0.01108 (+10.9 %) |
+| 10° | 1.0628 | 0.01169 | 1.1011 (+3.6 %) / 0.01314 (+12.4 %) | 1.137 (+7.0 %) / 0.01317 (+12.7 %) |
+| 12° | 1.2546 | 0.01297 | 1.2433 (−0.9 %) / 0.01768 (+36 %) | 1.403 (+11.8 %) / 0.01496 (+15.3 %) |
+
+At 12 degrees the cut-cell run's drag rises sharply while its lift stays close; the measured drag starts to rise
+there as well (the flow approaches stall near 16 degrees), and steady wall-function runs are not expected to be
+exact in that range.
+
+### The two meshes at 8 degrees
+
+**Cut cells with legacy-enhanced layers** (the default layer method). The sharp trailing edge is exact; the layer
+stack is a part of the wall cell (here 2.7 mm, first cell about 0.12 mm) and thins towards the trailing edge.
+
+![Cut cells: mesh around the section](images/3d_cut/mesh_overview.png)
+![Cut cells: trailing edge](images/3d_cut/mesh_trailing_edge.png)
+
+**Offset layers.** The layers are grown from an offset copy of the surface: exactly the asked stack (8 layers,
+first cell 0.4 mm, ratio 1.3, 9.5 mm in all) right up to the sharp trailing edge, with a fan of cells round it.
+
+![Offset layers: mesh around the section](images/3d/mesh_overview.png)
+![Offset layers: leading edge](images/3d/mesh_leading_edge.png)
+![Offset layers: trailing edge](images/3d/mesh_trailing_edge.png)
+
+The offset layers give the cleaner mesh (best quality numbers: largest non-orthogonality 73 degrees against 80), but
+on this case not the better forces. Why the thinner, tapering layers of the cut-cell mesh get closer to the
+measured lift is not settled yet; the first-cell height differs by a factor of three between the two, which moves
+the wall functions' working point.
+
+### Every layer method at 8 degrees
+
+The same section, sizes and layer request (8 layers, first cell 0.4 mm, ratio 1.3), each layer method with and
+without cut cells. Pictures: the mid-span cut at the [leading edge](images/layer_methods/leading_edge.png), the
+[upper side at mid chord](images/layer_methods/mid_chord_upper.png) and the trailing edge:
+
+![All layer methods at the trailing edge](images/layer_methods/trailing_edge.png)
+
+| Layer method | Snapped mesh | Cut cells |
+|---|---|---|
+| Legacy (original cfMesh) | fails the mesh check (inverted cells at the trailing edge) | not offered with cut cells |
+| Legacy enhanced (default) | fails the mesh check | passes: lift +1.4 %, drag +0.8 % (cut against the triangles); lift −4.3 %, drag +24 % (plain cut) |
+| Constraint planner | fails the mesh check | passes; the same mesh as legacy enhanced on this case |
+| Offset layers | passes: lift +6.0 %, drag +10.9 % | the same mesh: offset layers already use the cut-cell machinery |
+
+On a snapped mesh the three legacy-family methods round off the sharp trailing edge, and the layers fold where
+upper and lower side meet: the mesh check fails, and the flow is not run. "Cut against the triangles" (settings
+`cutThinParts` and `recoverSharpEdges`) keeps the trailing edge exact; the plain cut does not, and its drag is
+24 % high.
+
+## 2D mesher, wall-resolved
+
+### The case
 
 | | |
 |---|---|
@@ -22,7 +92,7 @@ layer resolved down to the wall. The mesh is Tessera's 2D mesher; the flow is Op
 | Mesh | 2D mesher (one cell deep), 57 559 cells at 10 degrees |
 | Numerics | second order, least-squares gradients, pressure gradient cell-limited |
 
-## Reference
+### Reference
 
 - **Measurements:** Ladson, NASA TM 4074 (1988): NACA 0012 in the Langley low-turbulence pressure tunnel at
   Re 6 million, boundary layer tripped. The three trip sets (80, 120 and 180 grit) are interpolated at each
@@ -38,7 +108,7 @@ layer resolved down to the wall. The mesh is Tessera's 2D mesher; the flow is Op
 
 Tolerances: lift 5 %, drag 10 %, fixed before the runs.
 
-## Results
+### Results
 
 | Run | Angle | Cells | Lift | Drag | Status |
 |---|---|---|---|---|---|
@@ -61,30 +131,33 @@ its forces stopped changing after about 1 500 iterations, wavering by about 1 %.
   validation tables. In a test at 8 degrees with the current settings: lift +6.0 %, drag +10.6 %. The full set
   from 0 to 12 degrees is being run again with these settings.
 
-![Surface pressure at 10 degrees](images/surface_cp.png)
+![Surface pressure at 10 degrees](images/2d/surface_cp.png)
 
 *Surface pressure at 10 degrees against CFL3D SST and two sets of measurements. Right: the difference to CFL3D.
 The spikes are single wall faces; we think they come from steps in the 2D mesher's wall layers.*
 
-![Skin friction at 10 degrees](images/surface_cf.png)
+![Skin friction at 10 degrees](images/2d/surface_cf.png)
 
 *Skin friction at 10 degrees. Upper side close to the reference; lower side about half of it.*
 
-More detail: [nose](images/surface_cp_nose.png), [trailing edge](images/surface_cp_te.png).
+More detail: [nose](images/2d/surface_cp_nose.png), [trailing edge](images/2d/surface_cp_te.png).
 
-## The mesh
+### The mesh
 
-![Mesh around the section](images/mesh_overview.png)
+![Mesh around the section](images/2d/mesh_overview.png)
 
-![Leading edge](images/mesh_leading_edge.png)
+![Leading edge](images/2d/mesh_leading_edge.png)
 
-![Trailing edge](images/mesh_trailing_edge.png)
+![Trailing edge](images/2d/mesh_trailing_edge.png)
 
-## The flow
+### The flow
 
-![Velocity magnitude](images/velocity.png)
+![Velocity magnitude](images/2d/velocity.png)
 
 ## Download and view
+
+The download holds the two 2D wall-resolved cases. The 3D cases (with their flow fields) follow; their mesh and
+solver settings are in the project's case definition (`definition.py`, variants `a00`..`a12` and `a*_cut_tri`).
 
 [`download/naca0012_cases.zip`](download/naca0012_cases.zip) (14 MB) holds both finished OpenFOAM cases:
 the mesh (`constant/polyMesh`), the start fields (`0/`), the final solution (the highest-numbered folder), all
