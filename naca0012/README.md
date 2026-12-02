@@ -60,10 +60,8 @@ the wall functions' working point.
 ### Every layer method at 8 degrees
 
 The same section, sizes and layer request (8 layers, first cell 0.4 mm, ratio 1.3), each layer method with and
-without cut cells. Pictures: the mid-span cut at the [leading edge](images/layer_methods/leading_edge.png), the
-[upper side at mid chord](images/layer_methods/mid_chord_upper.png) and the trailing edge:
-
-![All layer methods at the trailing edge](images/layer_methods/trailing_edge.png)
+without cut cells. Compare the mid-span cuts at the [leading edge](images/layer_methods/leading_edge.png)
+and [upper surface at mid-chord](images/layer_methods/mid_chord_upper.png).
 
 | Layer method | Snapped mesh | Cut cells |
 |---|---|---|
@@ -76,6 +74,17 @@ On a snapped mesh the three legacy-family methods round off the sharp trailing e
 upper and lower side meet: the mesh check fails, and the flow is not run. "Cut against the triangles" (settings
 `cutThinParts` and `recoverSharpEdges`) keeps the trailing edge exact; the plain cut does not, and its drag is
 24 % high.
+
+### Constraint Planner on a finite NACA 0012 wing
+
+These screenshots show the cut-cell mesh of a finite wing in a spherical domain.
+The force comparisons above use a separate airfoil section with symmetry planes.
+
+![Trailing-edge mesh on the finite wing](images/layer_methods/NACA_0012_naca0012_1.png)
+
+![Constraint Planner layers around the leading edge](images/layer_methods/NACA_0012_naca0012_2.png)
+
+![Wing tip and surrounding cut-cell mesh](images/layer_methods/NACA_0012_naca0012_3.png)
 
 ## 2D mesher, wall-resolved
 
