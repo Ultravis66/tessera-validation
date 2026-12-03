@@ -7,14 +7,14 @@
 # --project   a checkout of the mesher project (tests/tools/run_mesher.sh runs the mesher and checkMesh)
 # --build     the mesher's build folder (bin/cartesianMesh; its openfoam_bashrc names the OpenFOAM it was built for)
 # --threads   threads for the mesher (default 4)
-# --out       where the case is made (default run/<variant> beside this script; an existing folder is replaced)
+# --out       where the case is made (default run/<variant> beside this script; choose a new or empty folder)
 # --solve     also run the solver with the published dictionaries (decomposePar, foamRun, reconstructPar)
 # --cores     processes for the solver (default 4)
 # --addons    the folder the project's OpenFOAM add-ons were built into (tools/solver/openfoam/build.sh <folder>);
 #             default <project>/work/of_models. Needed only by the variants whose controlDict names one.
-set -e
+set -eo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-VARIANT=$1; shift || true
+VARIANT=${1:-}; shift || true
 PROJECT=""; BUILD=""; THREADS=4; OUT=""; SOLVE=0; CORES=4; ADDONS=""
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -37,7 +37,12 @@ fi
 [ -x "$BUILD/bin/cartesianMesh" ] || { echo "--build: no bin/cartesianMesh in '$BUILD'"; exit 2; }
 PROJECT=$(cd "$PROJECT" && pwd); BUILD=$(cd "$BUILD" && pwd)
 OUT=${OUT:-$HERE/run/$VARIANT}
-rm -rf "$OUT"; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
+mkdir -p "$OUT"
+OUT=$(cd "$OUT" && pwd)
+if [ -n "$(find "$OUT" -mindepth 1 -maxdepth 1 -print -quit)" ]; then
+    echo "Output directory contains files. Choose a new --out directory: $OUT" >&2
+    exit 2
+fi
 cp -r "$SRC/system" "$SRC/constant" "$SRC/0" "$OUT/"
 GEOM=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["geometry"])' "$SRC/variant.json")
 gunzip -c "$HERE/geometry/$GEOM" > "$OUT/constant/geometry.fms"
@@ -53,19 +58,34 @@ writeCompression off; timeFormat general; timePrecision 8; runTimeModifiable tru
 EOF
 echo "meshing $VARIANT in $OUT ($THREADS threads)"
 if [ "$TWOD" = 1 ]; then export MESHER_EXE=cartesian2DMesh; fi
-EXTENDED=0 "$PROJECT/tests/tools/run_mesher.sh" "$OUT" "$BUILD" "$THREADS" 60 10 > /dev/null 2>&1 || true
+mesh_exit=0
+EXTENDED=0 "$PROJECT/tests/tools/run_mesher.sh" "$OUT" "$BUILD" "$THREADS" 60 10 > "$OUT/log.runner" 2>&1 || mesh_exit=$?
 mv "$OUT/system/controlDict.solver" "$OUT/system/controlDict"
 STATUS=$(cat "$OUT/STATUS" 2>/dev/null || echo "NO STATUS")
 echo "mesher: $STATUS"
 GOT=$(echo "$STATUS" | sed -n 's/.*cells=\([0-9]*\).*/\1/p')
 echo "cells: $GOT (published: $CELLS)"
-case "$STATUS" in PASS*) ;; *) echo "the mesh did not pass checkMesh; not solved"; exit 1 ;; esac
+if [ "$mesh_exit" -ne 0 ]; then
+    tail -15 "$OUT/log.runner" >&2
+    exit "$mesh_exit"
+fi
+case "$STATUS" in PASS\ cells=*|PASS) ;; *) echo "the mesh did not pass checkMesh; not solved"; exit 1 ;; esac
+# Apply the symmetry/empty roles to the new mesh before reading the archived fields.
+PYTHONPATH="$PROJECT/tools/solver" python3 -B - "$OUT" <<'PYSETUP'
+from pathlib import Path
+import sys
+import setup
+case = Path(sys.argv[1])
+changes = setup.patch_type_changes(case, setup.load(case))
+setup.set_patch_types(case, changes)
+PYSETUP
 [ "$SOLVE" = 1 ] || exit 0
 BASHRC=$(cat "$BUILD/openfoam_bashrc" 2>/dev/null || echo /opt/openfoam13/etc/bashrc)
 ADDONS=${ADDONS:-$PROJECT/work/of_models}
 cd "$OUT"
 bash -c '
-source "$0" > /dev/null 2>&1
+source "$0" > /dev/null 2>&1 || exit 1
+set -eo pipefail
 export LD_LIBRARY_PATH="$1/lib-of$WM_PROJECT_VERSION:$LD_LIBRARY_PATH"
 CORES=$2
 POT=$(python3 -c "import json; print(1 if json.load(open(\"system/solverSetup.json\")).get(\"initial\", {}).get(\"potentialFlow\") else 0)")
@@ -82,3 +102,4 @@ else
 fi
 ' "$BASHRC" "$ADDONS" "$CORES"
 echo "solved; the latest time folder holds the result (compare with result.json)"
+python3 -B "$HERE/section_result.py" "$OUT" --project "$PROJECT" | tee "$OUT/section-forces.json"

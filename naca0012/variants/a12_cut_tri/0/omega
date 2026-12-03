@@ -1,0 +1,57 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      omega;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 -1 0 0 0 0];
+internalField   uniform 199469.38775510204;
+boundaryField
+{
+    bottom
+    {
+        type            symmetry;
+    }
+    front
+    {
+        type            symmetry;
+    }
+    inlet
+    {
+        type            turbulentMixingLengthFrequencyInlet;
+        mixingLength    0.01;
+        value           uniform 199469.38775510204;
+    }
+    lower
+    {
+        type            omegaWallFunction;
+        value           uniform 199469.38775510204;
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 199469.38775510204;
+        value           uniform 199469.38775510204;
+    }
+    top
+    {
+        type            symmetry;
+    }
+    upper
+    {
+        type            omegaWallFunction;
+        value           uniform 199469.38775510204;
+    }
+}
+
+// ************************************************************************* //

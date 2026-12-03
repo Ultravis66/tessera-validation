@@ -1,0 +1,8 @@
+{
+  "variant": "a10_cut_tri",
+  "geometry": "geometry_10b090ab8ee0.fms.gz",
+  "twoD": false,
+  "angle": 10,
+  "cells": 432070,
+  "note": "10 degrees, cut cells cut against the triangles, default layers (legacy enhanced)"
+}

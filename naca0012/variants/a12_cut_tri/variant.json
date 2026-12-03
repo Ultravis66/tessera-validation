@@ -1,0 +1,8 @@
+{
+  "variant": "a12_cut_tri",
+  "geometry": "geometry_0e26265a07fc.fms.gz",
+  "twoD": false,
+  "angle": 12,
+  "cells": 437067,
+  "note": "12 degrees, cut cells cut against the triangles, default layers (legacy enhanced)"
+}

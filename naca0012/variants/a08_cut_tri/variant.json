@@ -1,0 +1,8 @@
+{
+  "variant": "a08_cut_tri",
+  "geometry": "geometry_31503936ab4c.fms.gz",
+  "twoD": false,
+  "angle": 8,
+  "cells": 424438,
+  "note": "8 degrees, cut cells, cut against the triangles (thin parts, sharp edges), default layers; fields kept"
+}

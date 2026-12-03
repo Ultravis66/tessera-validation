@@ -1,0 +1,58 @@
+{
+ "variant": "a10_cut_tri",
+ "note": "10 degrees, cut cells cut against the triangles, default layers (legacy enhanced)",
+ "started": "2026-11-27 17:04:09",
+ "cores": 16,
+ "surfaceChecks": {
+  "openEdges": 0,
+  "nonManifoldEdges": 0,
+  "degenerateTriangles": 0,
+  "duplicateTriangles": 0
+ },
+ "mesh": "PASS cells=432070 maxSkew=3.2749751 skewFaces=0 maxNonOrtho=76.682634 severe70=132 qualityPasses=1 time=0:13.54 memKB=882376",
+ "meshSeconds": 25.6,
+ "cells": 432070,
+ "maxSkewness": 3.2749751,
+ "maxNonOrtho": 76.682634,
+ "setupProblems": [],
+ "records": {},
+ "solveSeconds": 408.2,
+ "solverExit": 0,
+ "converged": true,
+ "stoppedSteady": "the monitored values changed by less than 0.05 % over the last 300 iterations (most: force y, 0.0459 %; iteration 1039)",
+ "steps": 1041,
+ "finalResiduals": {
+  "U": 0.00021023126,
+  "p": 0.00038998888,
+  "omega": 2.3001673e-06,
+  "k": 2.0385677e-06
+ },
+ "time": "1041",
+ "results": {
+  "Cl": 1.1010544069230304,
+  "Cd": 0.013144941263815418,
+  "Cl_swing": 0.00013552814405648483
+ },
+ "comparison": [
+  {
+   "quantity": "Cl",
+   "value": 1.1010544069230304,
+   "expected": 1.0628,
+   "unit": "-",
+   "error": 0.03599398468482348,
+   "tolerance": 0.05,
+   "ok": true
+  },
+  {
+   "quantity": "Cd",
+   "value": 0.013144941263815418,
+   "expected": 0.01169,
+   "unit": "-",
+   "error": 0.12446033052313232,
+   "tolerance": 0.1,
+   "ok": false
+  }
+ ],
+ "status": "MISS",
+ "seconds": 436.0
+}
