@@ -5,6 +5,7 @@ This single incidence tests the section at the measured peak-lift region at Re =
 | Disk grid | Cells | Iterations | CL | Lift error | CD | Drag error | Force windows stable | Native residual target met |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | Coarse | 485,477 | 2,000 | 0.75061 | -53.7% | 0.179194 | +612.2% | Yes | No |
+| Fine | 14,114,199 | 1,436 | 1.78929 | +10.4% | 0.322159 | +1180.3% | No | No |
 
 Coefficients are the final 75 steady SIMPLE iterations. Stability also checks the preceding 75 iterations and the final range. The section comparison uses ±5% for lift and ±10% for drag. The tested incidence alone cannot locate the CFD maximum-lift angle. [Force history and convergence criteria](../criteria.md).
 
