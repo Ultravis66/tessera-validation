@@ -1,6 +1,6 @@
 # NACA 0012 section in the supplied 25 m disk
 
-This stationary section has a 1 m chord and spans two symmetry planes at z = −0.5 m and +0.5 m. The supplied NACA surface uses the upper and lower patches, ties into both planes and sits inside a cylinder of radius 25 m centered at (1, 0). The gzip file contains its original FMS bytes; the generator checks the uncompressed SHA-256. The separate 50 m disk used in earlier experiments has a different outer boundary.
+This stationary section has a 1 m chord and spans two symmetry planes at z = −0.5 m and +0.5 m. The supplied NACA surface uses the upper and lower patches, ties into both planes and sits inside a cylinder of radius 25 m centered at (1, 0). The gzip file contains its original FMS bytes. The generator checks the uncompressed SHA-256. The separate 50 m disk used in earlier experiments has a different outer boundary.
 
 ## Mesh qualification
 
@@ -46,9 +46,11 @@ The supplied section and its two end conditions permit a spanwise-uniform soluti
 | Coarse | 82.81% | 0.41% | 32.75% |
 | Medium | 77.82% | 49.10% | 94.04% |
 
+The [Q-criterion and pressure views](vortices/README.md) show the reconstructed medium 16° endpoint. The force and shear records identify its steady-iteration status.
+
 ## Reproduce
 
-Use OpenFOAM Foundation 14, a matching [Tessera](https://github.com/Ultravis66/tessera) checkout with its OF14 build, Python 3.10 or newer, NumPy, VTK and Shapely. The mesh runner also uses the Python dependencies described by Tessera. Use a scratch path on a Linux filesystem. Each command makes a new directory; an existing case is protected from overwrite. Run one case at a time.
+Use OpenFOAM Foundation 14, a matching [Tessera](https://github.com/Ultravis66/tessera) checkout with its OF14 build, Python 3.10 or newer, NumPy, VTK and Shapely. The mesh runner also uses the Python dependencies described by Tessera. Use a scratch path on a Linux filesystem. Each command makes a new directory and an existing case is protected from overwrite. Run one case at a time.
 
 ```bash
 source /opt/openfoam14/etc/bashrc
@@ -67,7 +69,7 @@ python3 -B tabulate.py "$WORK" "$WORK/results.csv"
 
 The `mesh` action writes a complete expanded mesh dictionary, runs the native mesher and both regular and extended `checkMesh`, and checks the two distinct symmetry footprints and the cylindrical farfield against the supplied FMS. A regular mesh failure, incomplete disk, missing farfield or nonplanar side blocks the flow step. The aperture check projects the complete exterior and airfoil rim on each plane and also checks its summed polygon area. Each grid's log.layerReport records actual layers and depths. The published measures concern the geometry and sampling used here.
 
-The `flow` action uses an incompressible steady k–ω SST model and no-slip, wall-function upper and lower surfaces. The velocity and force axes rotate by the angle supplied on the command line. Density is 1.225 kg/m³ and viscosity is 1.81×10⁻⁵ Pa s, giving 88.6530612 m/s at Re = 6 million. Incoming freestream turbulence intensity is 0.1% with eddy-to-molecular viscosity ratio 5. The uniform interior starts at intensity 5% and viscosity ratio 10, matching the earlier disk startup; both interior fields are solved thereafter. The pressure gradient is Gauss linear. The pressure equation uses two non-orthogonal correctors and the normal-gradient and Laplacian corrections are limited to 0.33. Relaxation is 0.3 for pressure and 0.7 for velocity and turbulence. The reference area is 1 m². The pressure and shear forces over both walls are retained separately. The solver reconstructs the last time, including U, p, k, omega, yPlus and wallShearStress. The separation measurement uses the reconstructed upper-wall field.
+The `flow` action uses an incompressible steady k–ω SST model and no-slip, wall-function upper and lower surfaces. The velocity and force axes rotate by the angle supplied on the command line. Density is 1.225 kg/m³ and viscosity is 1.81×10⁻⁵ Pa s, giving 88.6530612 m/s at Re = 6 million. Incoming freestream turbulence intensity is 0.1% with eddy-to-molecular viscosity ratio 5. The uniform interior starts at intensity 5% and viscosity ratio 10, matching the earlier disk startup. Both interior fields are solved thereafter. The pressure gradient is Gauss linear. The pressure equation uses two non-orthogonal correctors and the normal-gradient and Laplacian corrections are limited to 0.33. Relaxation is 0.3 for pressure and 0.7 for velocity and turbulence. The reference area is 1 m². The pressure and shear forces over both walls are retained separately. The solver reconstructs the last time, including U, p, k, omega, yPlus and wallShearStress. The separation measurement uses the reconstructed upper-wall field.
 
 The three levels retain the 0.25 m farfield size and the same physical clipping planes. Near-wall settings request 14 layers, a 0.1 mm first-layer cap, 10 mm total thickness and nominal ratio 1.2. The near-nose, upper and immediate wake boxes use the extents in mesh-system/meshDict.in. The archived settings and source geometry are sufficient to regenerate the cases. See [numerical comparison criteria](criteria.md) for force stability, mesh sensitivity and the definition of trailing-edge reversal.
 
