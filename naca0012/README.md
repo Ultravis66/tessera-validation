@@ -1,11 +1,45 @@
-# NACA 0012 airfoil, Re 6 million, k-omega SST
+# NACA 0012 at Reynolds number 6 million
 
-A NACA 0012 section at a Reynolds number of 6 million, fully turbulent, steady, k-omega SST, against the
-wind-tunnel measurements of Ladson (NASA TM 4074). Two set-ups:
+![Translucent Q-criterion surfaces coloured by pressure over the finite wing at 24 degrees.](finite_wing/vortices/q24.png)
 
-- **3D mesher** (Tessera's main path), a thin slab with symmetry faces, wall functions: an angle sweep from 0 to
-  12 degrees with two layer methods, and every layer method compared at 8 degrees.
-- **2D mesher** with the boundary layer resolved down to the wall, at 8 and 10 degrees.
+The finite wing in the sphere has two exposed tips. The section models use
+symmetry end planes in a disk or a rectangular slab. All three have a 1 m
+chord. For lift and drag against experiment, use the section models. The
+sphere tests the flow around the tips and the development of separation
+across the span. The wing image shows a saved steady SST iteration at 24°.
+[Reproduce the Q-criterion view](finite_wing/vortices/README.md).
+
+## Mesh and run
+
+| Case | Geometry and solver inputs | What to compare |
+| --- | --- | --- |
+| Wing in sphere | [Mesh once and run eight angles](finite_wing/case/README.md) | [Lift, drag and separation over the finite wing](finite_wing/README.md) |
+| Section in disk | [Build the disk grids and run the same inflow angles](disk/README.md) | Changes in lift, drag and upper-wall separation as the nose and wake are refined |
+| Section in rectangular slab | [Rebuild the rotated section for each of five angles](#reproduce-the-rectangular-section) | Archived cut-cell benchmark against tripped wind-tunnel data |
+| Wall-resolved 2D section | [View the solved cases or rebuild them](#download-and-view) | Two-dimensional meshes at 8° and 10° |
+
+## Lift and drag versus angle of attack
+
+![Lift and drag against angle of attack for the finite wing and section cases, with an expanded section drag panel.](comparison/forces_vs_angle.png)
+
+Each rectangular-slab point uses the same triangle-cut and Legacy Enhanced
+recipe. The orange symbols identify the disk grids with settled force histories. The experimental
+curve is for the tripped airfoil section. The exposed-tip wing also generates
+induced drag. At 20° and 24°, its forces did not settle. The vertical bars
+show their final iteration ranges. [Data and plotting instructions](comparison/README.md).
+
+## A cut through the middle of the disk mesh
+
+![Fine disk mesh at midspan, showing the complete section and local cell rows at the nose, upper wall and trailing edge.](comparison/grid/fine-midspan.png)
+
+The cut lies at `z = 0 m`, halfway between the symmetry planes. The fine
+grid has a rounded nose here. The forward spike measured at the negative
+end is confined to the seam. The central layer stack also varies around
+the nose. At about 0.5% chord its 14 rows span 2.89 mm on the upper wall
+and 1.44 mm on the lower wall, against a 10 mm request. Both first cells
+measure 0.100 mm at these probes. [Grid measurements and slice instructions](comparison/grid/README.md).
+
+## Rectangular-slab and 2D section benchmarks
 
 Tolerances, fixed before the runs: lift 5 %, drag 10 % (at 0 degrees the lift is compared absolutely, within 0.03).
 
@@ -15,9 +49,9 @@ Tolerances, fixed before the runs: lift 5 %, drag 10 % (at 0 degrees the lift is
 | 3D, offset layers | **pass**: lift 0.000, drag −0.3 % | lift +8.2 %, drag +7.0 % | lift +6.0 %, drag +10.9 % | lift +7.0 %, drag +12.7 % | lift +11.8 %, drag +15.3 % |
 | 2D, wall-resolved | | | lift +8.4 %, drag −14.2 % | **pass**: lift +4.3 %, drag +1.0 % | |
 
-## Campaign conclusion
+## What the runs establish
 
-This campaign is complete. For the symmetry slab with cut cells and Legacy
+For the symmetry slab with cut cells and Legacy
 Enhanced layers, drag was within the ±10% experimental target at 0°, 4° and
 8°. Lift and drag both met their targets at 0° and 8°. At 10° and 12°, drag
 was 12.4% and 36% high, respectively. The 8° section case provides a
@@ -31,6 +65,48 @@ wing at the same Reynolds number. The saved fields show attached flow at
 midspan at 16° and widespread separation at 24°. Unsettled high-angle
 forces leave the precise stall angle open.
 [Finite-wing results and contours](finite_wing/README.md).
+
+For the coarse 25 m disk at 12°, lift reached 1.25473 versus 1.2546
+measured, while drag reached 0.03095 versus 0.01297 measured. Forces
+settled before all equation residuals met their targets. The denser grids
+are needed to assess how much the coefficients and separation depend on
+this local refinement. [Disk results](disk/results.csv) · [Comparison criteria](disk/criteria.md).
+
+## Reproduce the rectangular section
+
+From the validation checkout, set `TESSERA` to a checkout of the mesher
+and `WORK` to a directory for generated cases. The archived 3D section
+sweep used OpenFOAM Foundation 14 with 16 cores. This command rebuilds
+the 8° mesh, applies the solver boundary types, runs the flow and prints
+lift and drag. Use a fresh output directory for each run.
+
+```bash
+export TESSERA="$HOME/tessera"
+export WORK="$HOME/tessera-runs"
+source /opt/openfoam14/etc/bashrc
+OPENFOAM_VERSION=14 "$TESSERA/build.sh"
+cd naca0012
+./rebuild.sh a08_cut_tri --project "$TESSERA" --build "$TESSERA/build-of14" \
+  --threads 16 --cores 16 --out "$WORK/rectangular-08" --solve
+```
+
+Use `a00_cut_tri`, `a04_cut_tri`, `a10_cut_tri` and `a12_cut_tri`
+for the other four points. The rectangle keeps the inlet direction fixed
+and rotates the section, so each angle has its own surface. The checked-in
+solver controls end at the original archived iteration for that angle.
+The original campaign used force-history monitoring to choose its stopping
+point. Different Tessera builds or worker counts can change the resulting mesh.
+Compare `section-forces.json` with the corresponding `variants/*/result.json`.
+The reported coefficients average the last tenth of the force history, up
+to 200 samples. `section_result.py` also measures a previously completed case.
+
+A fresh 16-core replay with Tessera `0eee449` and OpenFOAM 14 produced
+424,485 cells at 8° (424,438 archived). After 853 iterations the replay
+gave **C<sub>L</sub> = 0.87464 and C<sub>D</sub> = 0.00990**, versus 0.87096 and 0.01007 in the
+archive. Both builds met the original force tolerances against measured
+values of 0.8589 and 0.00999. Small changes in the written mesh account for
+different input grids between builds.
+
 
 ## 3D mesher: the angle sweep
 
@@ -214,8 +290,10 @@ More detail: [nose](images/2d/surface_cp_nose.png), [trailing edge](images/2d/su
 
 ## Download and view
 
-The download holds the two 2D wall-resolved cases. The 3D cases (with their flow fields) follow; their mesh and
-solver settings are in the project's case definition (`definition.py`, variants `a00`..`a12` and `a*_cut_tri`).
+The download holds the two finished 2D wall-resolved cases. The rectangular 3D
+section inputs are included in `variants/a*_cut_tri`. Each includes its own
+rotated geometry reference, meshing and solver dictionaries, initial conditions
+and archived force result.
 
 [`download/naca0012_cases.zip`](download/naca0012_cases.zip) (14 MB) holds both finished OpenFOAM cases:
 the mesh (`constant/polyMesh`), the start fields (`0/`), the final solution (the highest-numbered folder), all
@@ -228,14 +306,6 @@ dictionaries, the logs and `result.json`. `VIEW.md` inside the zip explains each
 3. Colour by `p` or `U`. Use the representation "Surface With Edges" to see the cells.
 
 The pressure is stored divided by the density (m²/s²): multiply by 1.225 for pascals.
-
-**Run it again with OpenFOAM 13 or 14** (from the unzipped case):
-
-```
-cd a10_twod_res_far_tu
-rm -rf 1669 processor*            # keep 0/, constant/ and system/
-foamRun                           # one core; about 20 minutes
-```
 
 **Build the mesh yourself with Tessera** (from this folder, with a checkout of the
 [Tessera](https://github.com/Ultravis66/tessera) project and its build):
