@@ -1,0 +1,44 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Written by the solver setup of the mesher GUI
+    \\  /    A nd           | (system/solverSetup.json is the source)
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      omega;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 -1 0 0 0 0];
+internalField   uniform 199455.61248273484;
+boundaryField
+{
+    farfield
+    {
+        type            inletOutlet;
+        inletValue      uniform 15956.448998618787;
+        value           uniform 15956.448998618787;
+    }
+    lower
+    {
+        type            omegaWallFunction;
+        value           uniform 199455.61248273484;
+    }
+    tip
+    {
+        type            omegaWallFunction;
+        value           uniform 199455.61248273484;
+    }
+    upper
+    {
+        type            omegaWallFunction;
+        value           uniform 199455.61248273484;
+    }
+}
+
+// ************************************************************************* //

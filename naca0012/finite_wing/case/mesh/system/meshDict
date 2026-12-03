@@ -1,0 +1,109 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      meshDict;
+}
+
+surfaceFile     "constant/triSurface/naca0012_wing_solid.fms";
+maxCellSize     0.25;
+renameBoundary
+{
+    newPatchNames
+    {
+        upper
+        {
+            newName                 upper;
+            type                    wall;
+        }
+        lower
+        {
+            newName                 lower;
+            type                    wall;
+        }
+        tip
+        {
+            newName                 tip;
+            type                    wall;
+        }
+        farfield
+        {
+            newName                 farfield;
+            type                    patch;
+        }
+    }
+}
+
+boundaryLayers
+{
+    boundaryLayerArchitecture constraintPlanner;
+    patchBoundaryLayers
+    {
+        upper
+        {
+            nLayers                 14;
+        }
+        lower
+        {
+            nLayers                 14;
+        }
+        tip
+        {
+            nLayers                 14;
+        }
+    }
+    thicknessRatio          1.2;
+    maxFirstLayerThickness  0.0001;
+    targetLayerThickness    0.01;
+}
+
+minCellSize     0.001;
+cutCell
+{
+    enabled                 false;
+    recoverSharpEdges       true;
+}
+
+localRefinement
+{
+    upper
+    {
+        cellSize                0.01;
+        minCellSize             0.001;
+    }
+    lower
+    {
+        cellSize                0.01;
+        minCellSize             0.001;
+    }
+    tip
+    {
+        cellSize                0.01;
+        minCellSize             0.001;
+    }
+}
+
+objectRefinements
+{
+    region1
+    {
+        type                    box;
+        centre                  ( 0.005 0 0 );
+        lengthX                 0.025;
+        lengthY                 0.025;
+        lengthZ                 1.22;
+        cellSize                0.0025;
+    }
+    Wake
+    {
+        type                    box;
+        centre                  ( 0.65 0 0 );
+        lengthX                 1;
+        lengthY                 0.2;
+        lengthZ                 1.22;
+        cellSize                0.01;
+    }
+}
+
