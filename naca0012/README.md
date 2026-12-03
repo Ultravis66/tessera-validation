@@ -101,6 +101,8 @@ between sampled angles; the precise aerodynamic stall angle remains unresolved.
 
 [Download both native slices and reproduce the figure](finite_wing/contours/README.md).
 
+[Eight-angle force sweep and convergence checks](finite_wing/README.md).
+
 ## 2D mesher, wall-resolved
 
 ### The case
