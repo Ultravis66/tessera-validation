@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Usage: source the OpenFOAM 14 environment, then sample-midspan CASE TIME OUTPUT
+set -eu -o pipefail
+case_dir=$(realpath "$1")
+time=$2
+out=$(realpath -m "$3")
+mkdir -p "$out"
+output="$out/midspan.vtk"
+test -s "$case_dir/$time/U"
+test -s "$case_dir/$time/p"
+work=$(mktemp -d "$out/sample-XXXXXX")
+mkdir "$work/system" "$work/constant"
+ln -s "$case_dir/constant/polyMesh" "$work/constant/polyMesh"
+ln -s "$case_dir/$time" "$work/$time"
+cp "$case_dir/system/"{controlDict,fvSchemes,fvSolution} "$work/system/"
+cat > "$work/system/midspan" <<'DICT'
+type surfaces;
+libs ("libsampling.so");
+fields (U p);
+surfaceFormat vtk;
+interpolationScheme cell;
+surfaces
+{
+    wing
+    {
+        type cutPlane;
+        point (0 0 0);
+        normal (0 0 1);
+        interpolate false;
+    }
+}
+DICT
+foamPostProcess -case "$work" -func midspan -time "$time" > "$out/extraction.log" 2>&1
+result=$(find "$work/postProcessing" -name '*.vtk' -type f)
+test -f "$result"
+mv "$result" "$output"
+printf '%s\n' "$case_dir" "$time" > "$out/input-case.txt"

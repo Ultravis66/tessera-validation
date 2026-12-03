@@ -86,6 +86,21 @@ The force comparisons above use a separate airfoil section with symmetry planes.
 
 ![Wing tip and surrounding cut-cell mesh](images/layer_methods/NACA_0012_naca0012_3.png)
 
+### Finite-wing flow at 16° and 20°
+
+![Midspan speed, streamlines and pressure coefficient at 16 and 20 degrees. At 20 degrees a broad recirculation region covers the upper surface.](finite_wing/contours/midspan_16_20.png)
+
+At Re = 6 million and aspect ratio 1.2, the upper surface at midspan stayed
+attached in the converged 16° solution. At 20°, the solver predicted a broad
+region of separated flow. Reversed chordwise wall shear covered **0%** and
+**88.24%**, respectively, of the upper surface in the central quarter-span
+from x/c = 0.05 to the trailing edge. Mean lift coefficients over the final
+50 steady iterations were **0.6252** and **0.6308**. The 20° forces were
+still changing at iteration 1000. These fields show the change in flow
+between sampled angles; the precise aerodynamic stall angle remains unresolved.
+
+[Download both native slices and reproduce the figure](finite_wing/contours/README.md).
+
 ## 2D mesher, wall-resolved
 
 ### The case
