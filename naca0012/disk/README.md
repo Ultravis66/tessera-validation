@@ -16,7 +16,7 @@ The two planes have disjoint vertex sets, with maximum out-of-plane errors below
 
 ## Matched-incidence CFD
 
-The table contains 4 completed native runs. Coefficients are means over the final 75 iterations. The drag difference uses the tripped section measurement at the same incidence. A dash in the x/c column means the trailing-edge reversal criterion was unresolved.
+The table contains 5 completed native runs. Coefficients are means over the final 75 iterations. The drag difference uses the tripped section measurement at the same incidence. A dash in the x/c column means the trailing-edge reversal criterion was unresolved.
 
 | Incidence | Grid | Steps | CL | CD | Pressure CD | Viscous CD | CD vs tunnel | Midspan reversal x/c | Force window |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -24,6 +24,7 @@ The table contains 4 completed native runs. Coefficients are means over the fina
 | 12° | Coarse | 1,309 | 1.25473 | 0.030950 | 0.025452 | 0.005498 | +138.6% | 0.98 | Stable |
 | 12° | Medium | 1,527 | 1.26282 | 0.023747 | 0.018200 | 0.005547 | +83.1% | — | Stable |
 | 16° | Coarse | 1,077 | 0.88949 | 0.144635 | 0.140455 | 0.004180 | +593.7% | — | Stable |
+| 16° | Medium | 2,000 | 0.78590 | 0.164725 | 0.161374 | 0.003351 | +690.0% | 0.06 | Unsettled |
 
 The [coefficient table](results.csv) includes the force-window shifts and ranges, initial equation residuals, measured y⁺, and native solver stop verdict. The [run records](records/) include complete force histories and endpoint shear, wake and pressure-drag measurements. The [wind-tunnel reference](../comparison/README.md) gives the sources and comparison conditions.
 
@@ -43,6 +44,7 @@ The supplied section and its two end conditions permit a spanwise-uniform soluti
 | Grid | Negative half | Positive half | Midspan band |
 | --- | ---: | ---: | ---: |
 | Coarse | 82.81% | 0.41% | 32.75% |
+| Medium | 77.82% | 49.10% | 94.04% |
 
 ## Reproduce
 
@@ -70,6 +72,8 @@ The `flow` action uses an incompressible steady k–ω SST model and no-slip, wa
 The three levels retain the 0.25 m farfield size and the same physical clipping planes. Near-wall settings request 14 layers, a 0.1 mm first-layer cap, 10 mm total thickness and nominal ratio 1.2. The near-nose, upper and immediate wake boxes use the extents in mesh-system/meshDict.in. The archived settings and source geometry are sufficient to regenerate the cases. See [numerical comparison criteria](criteria.md) for force stability, mesh sensitivity and the definition of trailing-edge reversal.
 
 The measured workstation run used Tessera revision `0eee44914e1239471f799d1dce754a86ad581662` and OpenFOAM Foundation build `14-a4867fc914c1`. One MPI rank was bound to each of 16 physical cores. The disk's faceted farfield and fitted wall/symmetry seams are part of the geometry approximation. The force comparisons hold farfield extent and nominal near-wall spacing fixed while refining selected regions. They address this same geometry, flow model and local refinement family.
+
+To continue a bounded run from its retained endpoint with the same equations, use `python3 -B continue_flow.py "$WORK/medium-a16" --end 3000 --tessera "$TESSERA"` before re-exporting the records. The checkpoint directory keeps the previous fields, monitoring log and result.
 
 For an individual completed run, `python3 -B export_records.py "$WORK/coarse-a12" "$WORK/records"` writes the complete coefficient history, upper-wall shear bins, downstream velocity samples and endpoint metadata. `python3 -B mesh_results.py "$WORK" "$WORK/mesh-results.json"` collects grid-level qualification and measured layer statistics.
 

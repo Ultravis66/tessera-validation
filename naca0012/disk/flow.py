@@ -169,7 +169,7 @@ def command(cmd, case, name, env):
         subprocess.run(cmd, cwd=case, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
 
 
-def run(case, meta):
+def run(case, meta, resume=False):
     env = dict(
         os.environ,
         OMP_NUM_THREADS="1",
@@ -177,7 +177,8 @@ def run(case, meta):
         OMPI_ALLOW_RUN_AS_ROOT="1",
         OMPI_ALLOW_RUN_AS_ROOT_CONFIRM="1",
     )
-    command(["decomposePar"], case, "log.decomposePar", env)
+    if not resume:
+        command(["decomposePar"], case, "log.decomposePar", env)
     mpi = [
         "mpirun",
         "--bind-to",
@@ -240,6 +241,9 @@ def run(case, meta):
         if proc.returncode:
             raise RuntimeError(f"foamRun exited {proc.returncode}")
     result = {**meta, **measure(case, meta), "force_stop_requested": stop_requested}
+    if resume:
+        result["continuation_wall_seconds"] = result["wall_seconds"]
+        result["wall_seconds"] += meta["previous_wall_seconds"]
     result["status"] = (
         "converged"
         if result["force_stable"] and result["native_converged"]
