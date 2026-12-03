@@ -1,0 +1,55 @@
+{
+  "variant": "d25_full_bl_ausm",
+  "note": "D/25, whole sphere, laminar no-slip at Re 2e4, second order: offset layers, 12 layers, first D/2000, ratio 1.3 (stack 0.037 D); face flux AUSM+-up (densityFluid)",
+  "started": "2026-11-26 06:39:21",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=385480 maxSkew=3.4383911 skewFaces=0 maxNonOrtho=73.671442 severe70=25 qualityPasses=1 time=0:05.11 memKB=595596",
+  "meshSeconds": 14.3,
+  "cells": 385480,
+  "maxSkewness": 3.4383911,
+  "maxNonOrtho": 73.671442,
+  "setupProblems": [],
+  "solveSeconds": 764.9,
+  "solverExit": 0,
+  "converged": true,
+  "stoppedSteady": "the monitored values changed by less than 0.05 % over the last 300 iterations (most: flow through outlet, 0.0446 %; iteration 1880)",
+  "steps": 1882,
+  "finalResiduals": {
+    "U": 6.9054552e-05,
+    "rho": 0.0,
+    "e": 1.7715102e-05
+  },
+  "time": "1882",
+  "results": {
+    "standoff_over_D": 0.105022672422878,
+    "p_stag_over_p_inf": 12.067160128300024
+  },
+  "comparison": [
+    {
+      "quantity": "standoff_over_D",
+      "value": 0.105022672422878,
+      "expected": 0.10248305314106433,
+      "unit": "-",
+      "error": 0.024780870631537156,
+      "tolerance": 0.08,
+      "ok": 1.0
+    },
+    {
+      "quantity": "p_stag_over_p_inf",
+      "value": 12.067160128300024,
+      "expected": 12.060964701266624,
+      "unit": "-",
+      "error": 0.0005136759112436468,
+      "tolerance": 0.02,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 780.1
+}

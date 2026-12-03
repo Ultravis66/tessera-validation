@@ -1,0 +1,54 @@
+{
+  "variant": "d50_transient",
+  "note": "D/50, second order (Minmod), real-time marching to 20 ms (Courant 0.3)",
+  "started": "2026-11-26 05:16:53",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=452450 maxSkew=1.8876578 skewFaces=0 maxNonOrtho=44.62381 severe70=0 qualityPasses=1 time=0:05.85 memKB=616660",
+  "meshSeconds": 14.1,
+  "cells": 452450,
+  "maxSkewness": 1.8876578,
+  "maxNonOrtho": 44.62381,
+  "setupProblems": [],
+  "solveSeconds": 2151.7,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 13944,
+  "finalResiduals": {
+    "U": 0.0,
+    "rho": 0.0,
+    "e": 0.0
+  },
+  "time": "0.02",
+  "results": {
+    "standoff_over_D": 0.10706792589131175,
+    "p_stag_over_p_inf": 11.83213668887244
+  },
+  "comparison": [
+    {
+      "quantity": "standoff_over_D",
+      "value": 0.10706792589131175,
+      "expected": 0.10248305314106433,
+      "unit": "-",
+      "error": 0.04473786259994134,
+      "tolerance": 0.08,
+      "ok": 1.0
+    },
+    {
+      "quantity": "p_stag_over_p_inf",
+      "value": 11.83213668887244,
+      "expected": 12.060964701266624,
+      "unit": "-",
+      "error": -0.018972612727251606,
+      "tolerance": 0.02,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 2167.0
+}

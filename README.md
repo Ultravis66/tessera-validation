@@ -1,6 +1,10 @@
 # Tessera validation
 
-The downloadable studies in this repository cover the [NACA 0012](naca0012/) and the [inviscid normal-shock nozzle](nozzle_shock/). The local November 2026 campaign also recorded results for other benchmark families. A passing family below has at least one configuration that met all its case criteria. Several families also have configurations that missed. References include experiments, analytical solutions and established numerical benchmarks.
+[**NASA Rotor 37**](https://github.com/Ultravis66/NASA-Rotor37-turbomachinery-tessera) · [Design-speed measurements and case inputs](benchmarks/rotor37/) · [Download the 1.297M-cell mesh and settled flow](https://github.com/Ultravis66/tessera-validation/releases/download/rotor37-tip-layers-v1/rotor37-tip-layers-4693.zip)
+
+[![Measured and computed design-speed characteristics](benchmarks/rotor37/speedline.png)](https://github.com/Ultravis66/NASA-Rotor37-turbomachinery-tessera/tree/main/tessera)
+
+Browse the [passing benchmark cases](benchmarks/) for results, archived inputs, criteria and commands to reproduce each run. The [NACA 0012](naca0012/) and [normal-shock nozzle](nozzle_shock/) have additional detailed studies. A passing family has at least one configuration that met all of its criteria.
 
 | Benchmark family | Quantities checked on passing configurations |
 | --- | --- |
@@ -19,4 +23,4 @@ The downloadable studies in this repository cover the [NACA 0012](naca0012/) and
 
 Three benchmark families missed at least one required target on every scored variant in that campaign. The turbulent pipe at Re 100,000 missed the centreline-to-bulk velocity ratio. The NASA TMR channel bump missed skin-friction targets. The marine propeller missed the combined thrust and torque targets against independent CFD results.
 
-The physical references, setup and criteria for the broader suite are in the [Tessera case definitions](https://github.com/Ultravis66/tessera/tree/main/tests/validation/cases). The historical per-variant results are held separately from these downloadable studies. Mesh-quality and surface-fidelity checks are reported in [mesher qualification](https://github.com/Ultravis66/tessera/blob/main/docs/MESHER_QUALIFICATION.md).
+The physical references, setup and criteria for the broader suite are in the [Tessera case definitions](https://github.com/Ultravis66/tessera/tree/main/tests/validation/cases). The [benchmark archive](benchmarks/) contains the historical passing records. Mesh-quality and surface-fidelity checks are reported in [mesher qualification](https://github.com/Ultravis66/tessera/blob/main/docs/MESHER_QUALIFICATION.md).

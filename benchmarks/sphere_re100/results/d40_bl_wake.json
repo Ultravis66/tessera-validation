@@ -1,0 +1,54 @@
+{
+  "variant": "d40_bl_wake",
+  "note": "as d40_bl with wake cells D/32 (d40_bl: D/16)",
+  "started": "2026-11-24 22:49:23",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=644911 maxSkew=3.4965166 skewFaces=0 maxNonOrtho=78.138349 severe70=73 qualityPasses=1 time=0:08.40 memKB=1213556",
+  "meshSeconds": 16.2,
+  "cells": 644911,
+  "maxSkewness": 3.4965166,
+  "maxNonOrtho": 78.138349,
+  "setupProblems": [],
+  "solveSeconds": 459.8,
+  "solverExit": 0,
+  "converged": true,
+  "stoppedSteady": "the monitored values changed by less than 0.05 % over the last 300 iterations (most: force x, 0.0456 %; iteration 977)",
+  "steps": 979,
+  "finalResiduals": {
+    "U": 1.152972e-06,
+    "p": 6.0044249e-07
+  },
+  "time": "979",
+  "results": {
+    "Cd": 1.114205273236894,
+    "wake_L_over_D": 0.863989421697896
+  },
+  "comparison": [
+    {
+      "quantity": "Cd",
+      "value": 1.114205273236894,
+      "expected": 1.0917310910948732,
+      "unit": "-",
+      "error": 0.020585822209644885,
+      "tolerance": 0.05,
+      "ok": true
+    },
+    {
+      "quantity": "wake_L_over_D",
+      "value": 0.863989421697896,
+      "expected": 0.88,
+      "unit": "-",
+      "error": -0.01819383897966358,
+      "tolerance": 0.1,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 479.9
+}

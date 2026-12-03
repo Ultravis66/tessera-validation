@@ -1,0 +1,53 @@
+{
+  "variant": "legacy_enhanced_vec",
+  "note": "8 layers, ratio 1.15, first cell at most 0.5 mm; inlet velocity as a vector",
+  "started": "2026-11-24 22:38:26",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=47648 maxSkew=3.4379998 skewFaces=0 maxNonOrtho=68.740923 severe70=0 qualityPasses=1 time=0:01.10 memKB=169816",
+  "meshSeconds": 6.4,
+  "cells": 47648,
+  "maxSkewness": 3.4379998,
+  "maxNonOrtho": 68.740923,
+  "setupProblems": [],
+  "solveSeconds": 43.0,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 3000,
+  "finalResiduals": {
+    "U": 0.0025867666,
+    "p": 0.006126353
+  },
+  "time": "3000",
+  "results": {
+    "Cf_x04": 0.0031818053647942445,
+    "Cf_x08": 0.0024026991636985403
+  },
+  "comparison": [
+    {
+      "quantity": "Cf_x04",
+      "value": 0.0031818053647942445,
+      "expected": 0.003295062808440019,
+      "unit": "-",
+      "error": -0.034371861852124735,
+      "tolerance": 0.05,
+      "ok": 1.0
+    },
+    {
+      "quantity": "Cf_x08",
+      "value": 0.0024026991636985403,
+      "expected": 0.002329961256283527,
+      "unit": "-",
+      "error": 0.031218505122714308,
+      "tolerance": 0.05,
+      "ok": 1.0
+    }
+  ],
+  "status": "PASS",
+  "seconds": 50.9
+}

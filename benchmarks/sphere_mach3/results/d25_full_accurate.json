@@ -1,0 +1,54 @@
+{
+  "variant": "d25_full_accurate",
+  "note": "D/25, whole sphere, second order (vanLeer, limited gradients), pseudo-time",
+  "started": "2026-11-26 06:20:48",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=300796 maxSkew=2.1348312 skewFaces=0 maxNonOrtho=28.224723 severe70=0 qualityPasses=1 time=0:03.31 memKB=424996",
+  "meshSeconds": 8.3,
+  "cells": 300796,
+  "maxSkewness": 2.1348312,
+  "maxNonOrtho": 28.224723,
+  "setupProblems": [],
+  "solveSeconds": 322.4,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 3000,
+  "finalResiduals": {
+    "U": 0.0,
+    "rho": 0.0,
+    "e": 0.0
+  },
+  "time": "3000",
+  "results": {
+    "standoff_over_D": 0.10836917363274856,
+    "p_stag_over_p_inf": 11.950794473229706
+  },
+  "comparison": [
+    {
+      "quantity": "standoff_over_D",
+      "value": 0.10836917363274856,
+      "expected": 0.10248305314106433,
+      "unit": "-",
+      "error": 0.057435061810484814,
+      "tolerance": 0.08,
+      "ok": 1.0
+    },
+    {
+      "quantity": "p_stag_over_p_inf",
+      "value": 11.950794473229706,
+      "expected": 12.060964701266624,
+      "unit": "-",
+      "error": -0.009134445773259543,
+      "tolerance": 0.02,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 331.4
+}

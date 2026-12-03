@@ -1,0 +1,55 @@
+{
+  "variant": "d35_full_second",
+  "note": "D/35 (snaps to D/40), whole sphere, inviscid, second order",
+  "started": "2026-11-26 06:32:15",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=300796 maxSkew=2.1348312 skewFaces=0 maxNonOrtho=28.224723 severe70=0 qualityPasses=1 time=0:03.39 memKB=424336",
+  "meshSeconds": 8.2,
+  "cells": 300796,
+  "maxSkewness": 2.1348312,
+  "maxNonOrtho": 28.224723,
+  "setupProblems": [],
+  "solveSeconds": 331.7,
+  "solverExit": 0,
+  "converged": true,
+  "stoppedSteady": "the monitored values changed by less than 0.05 % over the last 300 iterations (most: flow through outlet, 0.0458 %; iteration 3104)",
+  "steps": 3107,
+  "finalResiduals": {
+    "U": 0.0,
+    "rho": 0.0,
+    "e": 0.0
+  },
+  "time": "3107",
+  "results": {
+    "standoff_over_D": 0.10813005610615012,
+    "p_stag_over_p_inf": 11.951033802121884
+  },
+  "comparison": [
+    {
+      "quantity": "standoff_over_D",
+      "value": 0.10813005610615012,
+      "expected": 0.10248305314106433,
+      "unit": "-",
+      "error": 0.05510182212578001,
+      "tolerance": 0.08,
+      "ok": 1.0
+    },
+    {
+      "quantity": "p_stag_over_p_inf",
+      "value": 11.951033802121884,
+      "expected": 12.060964701266624,
+      "unit": "-",
+      "error": -0.009114602510460432,
+      "tolerance": 0.02,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 340.7
+}

@@ -1,0 +1,65 @@
+{
+  "variant": "h020",
+  "note": "cells 20 mm (10 across the throat)",
+  "started": "2026-11-26 02:53:27",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=5040 maxSkew=1.6241847 skewFaces=0 maxNonOrtho=35.862337 severe70=0 qualityPasses=1 time=0:00.68 memKB=130656",
+  "meshSeconds": 6.5,
+  "cells": 5040,
+  "maxSkewness": 1.6241847,
+  "maxNonOrtho": 35.862337,
+  "setupProblems": [],
+  "solveSeconds": 13.5,
+  "solverExit": 0,
+  "converged": true,
+  "stoppedSteady": "the monitored values changed by less than 0.05 % over the last 300 iterations (most: flow through outlet, 0.0132 %; iteration 4200)",
+  "steps": 4203,
+  "finalResiduals": {
+    "U": 0.0,
+    "rho": 0.0,
+    "e": 0.0
+  },
+  "time": "4203",
+  "results": {
+    "mass_flow": 14.456897790000001,
+    "shock_area_ratio": 1.4712240893528752,
+    "exit_p_over_p0": 0.7057
+  },
+  "comparison": [
+    {
+      "quantity": "mass_flow",
+      "value": 14.456897790000001,
+      "expected": 14.660903834845811,
+      "unit": "kg/s",
+      "error": -0.013914970532780652,
+      "tolerance": 0.015,
+      "ok": 1.0
+    },
+    {
+      "quantity": "shock_area_ratio",
+      "value": 1.4712240893528752,
+      "expected": 1.5,
+      "unit": "-",
+      "error": -0.01918394043141654,
+      "tolerance": 0.04,
+      "ok": true
+    },
+    {
+      "quantity": "exit_p_over_p0",
+      "value": 0.7057,
+      "expected": 0.7057,
+      "unit": "-",
+      "error": 0.0,
+      "tolerance": 0.01,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 20.4
+}

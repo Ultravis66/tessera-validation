@@ -1,0 +1,54 @@
+{
+  "variant": "h040",
+  "note": "cells 40 mm",
+  "started": "2026-11-26 00:49:24",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=6712 maxSkew=1.3543972 skewFaces=0 maxNonOrtho=18.128042 severe70=0 qualityPasses=1 time=0:00.55 memKB=119916",
+  "meshSeconds": 6.6,
+  "cells": 6712,
+  "maxSkewness": 1.3543972,
+  "maxNonOrtho": 18.128042,
+  "setupProblems": [],
+  "solveSeconds": 13.7,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 3000,
+  "finalResiduals": {
+    "U": 0.0,
+    "rho": 0.0,
+    "e": 0.0
+  },
+  "time": "3000",
+  "results": {
+    "p2_over_p1": 1.708172557364915,
+    "shock_angle": 39.54304007249227
+  },
+  "comparison": [
+    {
+      "quantity": "p2_over_p1",
+      "value": 1.708172557364915,
+      "expected": 1.7066,
+      "unit": "-",
+      "error": 0.0009214563253926036,
+      "tolerance": 0.02,
+      "ok": true
+    },
+    {
+      "quantity": "shock_angle",
+      "value": 39.54304007249227,
+      "expected": 39.3139,
+      "unit": "deg",
+      "error": 0.005828474725027815,
+      "tolerance": 0.03,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 20.7
+}

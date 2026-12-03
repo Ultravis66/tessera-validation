@@ -1,0 +1,57 @@
+{
+  "variant": "h010_bl_ausm_cfl",
+  "note": "cells 10 mm, no-slip wall, k-omega SST: offset layers, 14 layers, first cell 0.1 mm (centre at y+ about 70), ratio 1.3 (stack 12.8 mm); face flux AUSM+-up (densityFluid); implicit steps, Courant number from 2, between 1 and 20",
+  "started": "2026-11-27 00:56:54",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=306510 maxSkew=1.047908 skewFaces=0 maxNonOrtho=31.886961 severe70=0 qualityPasses=1 time=0:07.41 memKB=586304",
+  "meshSeconds": 23.6,
+  "cells": 306510,
+  "maxSkewness": 1.047908,
+  "maxNonOrtho": 31.886961,
+  "setupProblems": [],
+  "records": {},
+  "solveSeconds": 1615.1,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 6000,
+  "finalResiduals": {
+    "omega": 9.0820963e-07,
+    "k": 1.5742128e-06,
+    "rho": 1.67579962245023e-05,
+    "rhoU": 2.0163100334359483e-05,
+    "rhoE": 1.850546969009818e-05
+  },
+  "time": "6000",
+  "results": {
+    "p2_over_p1": 1.7141968572662225,
+    "shock_angle": 39.57495851976146
+  },
+  "comparison": [
+    {
+      "quantity": "p2_over_p1",
+      "value": 1.7141968572662225,
+      "expected": 1.7066,
+      "unit": "-",
+      "error": 0.004451457439483541,
+      "tolerance": 0.02,
+      "ok": true
+    },
+    {
+      "quantity": "shock_angle",
+      "value": 39.57495851976146,
+      "expected": 39.3139,
+      "unit": "deg",
+      "error": 0.006640361799807767,
+      "tolerance": 0.03,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 1639.9
+}

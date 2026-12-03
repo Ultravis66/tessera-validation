@@ -1,0 +1,58 @@
+{
+  "variant": "a08_twod_res_far",
+  "note": "as a08_twod_res in a domain -60..80 x +-60 chords (against a08_twod_res: the effect of the domain); fields kept",
+  "started": "2026-11-26 20:53:26",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 738,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=57273 maxSkew=1.9451939 skewFaces=0 maxNonOrtho=36.356312 severe70=0 qualityPasses=0 time=0:01.30 memKB=212580",
+  "meshSeconds": 6.9,
+  "cells": 57273,
+  "maxSkewness": 1.9451939,
+  "maxNonOrtho": 36.356312,
+  "setupProblems": [],
+  "records": {},
+  "solveSeconds": 28.9,
+  "solverExit": 0,
+  "converged": true,
+  "stoppedSteady": "the monitored values changed by less than 0.05 % over the last 300 iterations (most: force y, 0.00705 %; iteration 1675)",
+  "steps": 1678,
+  "finalResiduals": {
+    "U": 1.6309689e-06,
+    "p": 7.783617e-05,
+    "omega": 7.690059e-07,
+    "k": 6.7553055e-08
+  },
+  "time": "1678",
+  "results": {
+    "Cl": 0.9042642345583561,
+    "Cd": 0.01193213765859813,
+    "Cl_swing": 1.6173283227227664e-05
+  },
+  "comparison": [
+    {
+      "quantity": "Cl",
+      "value": 0.9042642345583561,
+      "expected": 0.862,
+      "unit": "-",
+      "error": 0.04903043452245493,
+      "tolerance": 0.08,
+      "ok": true
+    },
+    {
+      "quantity": "Cd",
+      "value": 0.01193213765859813,
+      "expected": 0.0108,
+      "unit": "-",
+      "error": 0.10482756098130826,
+      "tolerance": 0.3,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 36.5
+}

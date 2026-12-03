@@ -1,0 +1,56 @@
+{
+  "variant": "a40",
+  "note": "cells a/40 (1.4 mm), 2D mesher",
+  "started": "2026-11-27 08:32:44",
+  "cores": 2,
+  "surfaceChecks": {
+    "openEdges": 96,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=43884 maxSkew=0.049729496 skewFaces=0 maxNonOrtho=4.8262889 severe70=0 qualityPasses=0 time=0:06.22 memKB=159348",
+  "meshSeconds": 16.9,
+  "cells": 43884,
+  "maxSkewness": 0.049729496,
+  "maxNonOrtho": 4.8262889,
+  "setupProblems": [],
+  "records": {},
+  "solveSeconds": 140.7,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 393,
+  "finalResiduals": {
+    "p_rgh": 0.015499426
+  },
+  "time": "0.3",
+  "results": {
+    "front_speed": 1.544234180836293,
+    "volume_change": 7.164459693418714e-07,
+    "front_Z_at_t*1": 2.599659396692482,
+    "front_Z_at_t*1.5": 3.9814643751393834,
+    "front_Z_at_t*2": 5.55899456682186
+  },
+  "comparison": [
+    {
+      "quantity": "front_speed",
+      "value": 1.544234180836293,
+      "expected": 1.69,
+      "unit": "sqrt(gH)",
+      "error": -0.0862519640021935,
+      "tolerance": 0.15,
+      "ok": true
+    },
+    {
+      "quantity": "volume_change",
+      "value": 7.164459693418714e-07,
+      "expected": 0.0,
+      "unit": "-",
+      "error": 7.164459693418714e-07,
+      "tolerance": 1e-05,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 170.7
+}

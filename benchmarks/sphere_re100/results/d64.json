@@ -1,0 +1,53 @@
+{
+  "variant": "d64",
+  "note": "sphere cells D/64, 3 layers",
+  "started": "2026-11-24 22:45:16",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=203600 maxSkew=1.0692894 skewFaces=0 maxNonOrtho=29.908404 severe70=0 qualityPasses=1 time=0:03.68 memKB=412924",
+  "meshSeconds": 7.4,
+  "cells": 203600,
+  "maxSkewness": 1.0692894,
+  "maxNonOrtho": 29.908404,
+  "setupProblems": [],
+  "solveSeconds": 35.1,
+  "solverExit": 0,
+  "converged": true,
+  "steps": 381,
+  "finalResiduals": {
+    "U": 9.8928225e-07,
+    "p": 3.427313e-07
+  },
+  "time": "381",
+  "results": {
+    "Cd": 1.069146028747094,
+    "wake_L_over_D": 0.8773962386070193
+  },
+  "comparison": [
+    {
+      "quantity": "Cd",
+      "value": 1.069146028747094,
+      "expected": 1.0917310910948732,
+      "unit": "-",
+      "error": -0.020687385870021502,
+      "tolerance": 0.05,
+      "ok": true
+    },
+    {
+      "quantity": "wake_L_over_D",
+      "value": 0.8773962386070193,
+      "expected": 0.88,
+      "unit": "-",
+      "error": -0.0029588197647507793,
+      "tolerance": 0.1,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 43.7
+}

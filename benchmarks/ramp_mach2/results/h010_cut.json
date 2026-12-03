@@ -1,0 +1,55 @@
+{
+  "variant": "h010_cut",
+  "note": "cells 10 mm, inviscid, cut cells (compare h010)",
+  "started": "2026-11-26 02:15:22",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=284226 maxSkew=3 skewFaces=0 maxNonOrtho=71.565051 severe70=10 qualityPasses=1 time=0:04.74 memKB=592328",
+  "meshSeconds": 10.1,
+  "cells": 284226,
+  "maxSkewness": 3.0,
+  "maxNonOrtho": 71.565051,
+  "setupProblems": [],
+  "solveSeconds": 281.1,
+  "solverExit": 0,
+  "converged": true,
+  "stoppedSteady": "the monitored values changed by less than 0.05 % over the last 300 iterations (most: flow through outlet, 0.0398 %; iteration 2723)",
+  "steps": 2725,
+  "finalResiduals": {
+    "U": 0.0,
+    "rho": 0.0,
+    "e": 0.0
+  },
+  "time": "2725",
+  "results": {
+    "p2_over_p1": 1.70639415556378,
+    "shock_angle": 39.351182829348765
+  },
+  "comparison": [
+    {
+      "quantity": "p2_over_p1",
+      "value": 1.70639415556378,
+      "expected": 1.7066,
+      "unit": "-",
+      "error": -0.00012061668593686196,
+      "tolerance": 0.02,
+      "ok": true
+    },
+    {
+      "quantity": "shock_angle",
+      "value": 39.351182829348765,
+      "expected": 39.3139,
+      "unit": "deg",
+      "error": 0.0009483370855796192,
+      "tolerance": 0.03,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 291.7
+}

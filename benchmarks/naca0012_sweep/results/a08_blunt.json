@@ -1,0 +1,58 @@
+{
+  "variant": "a08_blunt",
+  "note": "8 degrees, offset layers as a08, blunt trailing edge (standard NACA, 0.25 % chord)",
+  "started": "2026-11-26 20:55:20",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=371824 maxSkew=3.2072955 skewFaces=0 maxNonOrtho=75.778604 severe70=32 qualityPasses=1 time=0:05.47 memKB=638292",
+  "meshSeconds": 18.6,
+  "cells": 371824,
+  "maxSkewness": 3.2072955,
+  "maxNonOrtho": 75.778604,
+  "setupProblems": [],
+  "records": {},
+  "solveSeconds": 252.2,
+  "solverExit": 0,
+  "converged": true,
+  "stoppedSteady": "the monitored values changed by less than 0.05 % over the last 300 iterations (most: force y, 0.0478 %; iteration 792)",
+  "steps": 794,
+  "finalResiduals": {
+    "U": 0.00013424778,
+    "p": 0.00021744423,
+    "omega": 1.0059063e-06,
+    "k": 1.6056563e-06
+  },
+  "time": "794",
+  "results": {
+    "Cl": 0.8662280535753828,
+    "Cd": 0.013964741100355022,
+    "Cl_swing": 2.2712661915558208e-05
+  },
+  "comparison": [
+    {
+      "quantity": "Cl",
+      "value": 0.8662280535753828,
+      "expected": 0.862,
+      "unit": "-",
+      "error": 0.004904934542207432,
+      "tolerance": 0.08,
+      "ok": true
+    },
+    {
+      "quantity": "Cd",
+      "value": 0.013964741100355022,
+      "expected": 0.0108,
+      "unit": "-",
+      "error": 0.29303158336620566,
+      "tolerance": 0.3,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 273.0
+}

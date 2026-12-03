@@ -1,0 +1,55 @@
+{
+  "variant": "h040_hllc",
+  "note": "cells 40 mm; face flux HLLC (densityFluid)",
+  "started": "2026-11-26 02:43:49",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=6712 maxSkew=1.3543972 skewFaces=0 maxNonOrtho=18.128042 severe70=0 qualityPasses=1 time=0:00.39 memKB=118752",
+  "meshSeconds": 6.2,
+  "cells": 6712,
+  "maxSkewness": 1.3543972,
+  "maxNonOrtho": 18.128042,
+  "setupProblems": [],
+  "solveSeconds": 17.0,
+  "solverExit": 0,
+  "converged": true,
+  "stoppedSteady": "the monitored values changed by less than 0.05 % over the last 300 iterations (most: flow through outlet, 0.0204 %; iteration 1052)",
+  "steps": 3000,
+  "finalResiduals": {
+    "U": 0.0,
+    "rho": 0.0,
+    "e": 0.0
+  },
+  "time": "3000",
+  "results": {
+    "p2_over_p1": 1.7077207654823585,
+    "shock_angle": 39.485356824507996
+  },
+  "comparison": [
+    {
+      "quantity": "p2_over_p1",
+      "value": 1.7077207654823585,
+      "expected": 1.7066,
+      "unit": "-",
+      "error": 0.0006567241781077119,
+      "tolerance": 0.02,
+      "ok": true
+    },
+    {
+      "quantity": "shock_angle",
+      "value": 39.485356824507996,
+      "expected": 39.3139,
+      "unit": "deg",
+      "error": 0.004361226551118023,
+      "tolerance": 0.03,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 23.5
+}

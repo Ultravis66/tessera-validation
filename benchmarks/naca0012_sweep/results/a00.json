@@ -1,0 +1,57 @@
+{
+  "variant": "a00",
+  "note": "0 degrees, offset layers (8, first 0.4 mm, ratio 1.3)",
+  "started": "2026-11-27 15:34:47",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=367558 maxSkew=3.0579661 skewFaces=0 maxNonOrtho=79.48072 severe70=10 qualityPasses=1 time=0:05.59 memKB=633156",
+  "meshSeconds": 18.7,
+  "cells": 367558,
+  "maxSkewness": 3.0579661,
+  "maxNonOrtho": 79.48072,
+  "setupProblems": [],
+  "records": {},
+  "solveSeconds": 1062.0,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 3000,
+  "finalResiduals": {
+    "U": 6.2253007e-05,
+    "p": 0.00026123544,
+    "omega": 8.7826109e-08,
+    "k": 2.4259821e-07
+  },
+  "time": "3000",
+  "results": {
+    "Cl": 0.0001375379336662686,
+    "Cd": 0.008057474628251455,
+    "Cl_swing": 2.200062046060018e-05
+  },
+  "comparison": [
+    {
+      "quantity": "Cl",
+      "value": 0.0001375379336662686,
+      "expected": 0.0,
+      "unit": "-",
+      "error": 0.0001375379336662686,
+      "tolerance": 0.03,
+      "ok": true
+    },
+    {
+      "quantity": "Cd",
+      "value": 0.008057474628251455,
+      "expected": 0.00808,
+      "unit": "-",
+      "error": -0.0027877935332358676,
+      "tolerance": 0.1,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 1083.0
+}

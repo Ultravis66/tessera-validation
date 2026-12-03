@@ -1,0 +1,66 @@
+{
+  "variant": "h010_cut",
+  "note": "cells 10 mm, slip walls, cut cells (compare h010)",
+  "started": "2026-11-24 21:20:31",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=57902 maxSkew=3.1963116 skewFaces=0 maxNonOrtho=73.276713 severe70=11 qualityPasses=1 time=0:01.52 memKB=250392",
+  "meshSeconds": 6.7,
+  "cells": 57902,
+  "maxSkewness": 3.1963116,
+  "maxNonOrtho": 73.276713,
+  "setupProblems": [],
+  "solveSeconds": 68.8,
+  "solverExit": 0,
+  "converged": true,
+  "stoppedSteady": "the monitored values changed by less than 0.05 % over the last 300 iterations (most: flow through inlet, 0.0276 %; iteration 2216)",
+  "steps": 2219,
+  "finalResiduals": {
+    "U": 9.2592299e-07,
+    "rho": 0.0,
+    "h": 2.8266409e-06,
+    "p": 2.6064833e-06
+  },
+  "time": "2219",
+  "results": {
+    "mass_flow": 8.426040649499999,
+    "throat_mach": 0.360145886399942,
+    "throat_p_over_p0": 0.9141146784511424
+  },
+  "comparison": [
+    {
+      "quantity": "mass_flow",
+      "value": 8.426040649499999,
+      "expected": 8.472210715759227,
+      "unit": "kg/s",
+      "error": -0.005449588992557299,
+      "tolerance": 0.015,
+      "ok": 1.0
+    },
+    {
+      "quantity": "throat_mach",
+      "value": 0.360145886399942,
+      "expected": 0.36130288462271526,
+      "unit": "-",
+      "error": -0.003202294451596868,
+      "tolerance": 0.03,
+      "ok": true
+    },
+    {
+      "quantity": "throat_p_over_p0",
+      "value": 0.9141146784511424,
+      "expected": 0.9137435183479766,
+      "unit": "-",
+      "error": 0.0004061972486948882,
+      "tolerance": 0.005,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 75.9
+}

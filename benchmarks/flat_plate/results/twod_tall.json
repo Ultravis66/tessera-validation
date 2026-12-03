@@ -1,0 +1,53 @@
+{
+  "variant": "twod_tall",
+  "note": "2D mesher, as twod with the domain 0.6 m high (the free stream speeds up less)",
+  "started": "2026-11-25 15:54:12",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 136,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=12025 maxSkew=1.4974238 skewFaces=0 maxNonOrtho=43.08845 severe70=0 qualityPasses=0 time=0:00.37 memKB=120208",
+  "meshSeconds": 6.2,
+  "cells": 12025,
+  "maxSkewness": 1.4974238,
+  "maxNonOrtho": 43.08845,
+  "setupProblems": [],
+  "solveSeconds": 22.8,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 6000,
+  "finalResiduals": {
+    "U": 7.0398426e-08,
+    "p": 1.4899114e-06
+  },
+  "time": "6000",
+  "results": {
+    "Cf_x04": 0.0034124412762356125,
+    "Cf_x08": 0.0024148326576156703
+  },
+  "comparison": [
+    {
+      "quantity": "Cf_x04",
+      "value": 0.0034124412762356125,
+      "expected": 0.003295062808440019,
+      "unit": "-",
+      "error": 0.0356225281942847,
+      "tolerance": 0.05,
+      "ok": 1.0
+    },
+    {
+      "quantity": "Cf_x08",
+      "value": 0.0024148326576156703,
+      "expected": 0.002329961256283527,
+      "unit": "-",
+      "error": 0.036426099834604,
+      "tolerance": 0.05,
+      "ok": 1.0
+    }
+  ],
+  "status": "PASS",
+  "seconds": 30.4
+}

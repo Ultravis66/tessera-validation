@@ -1,0 +1,53 @@
+{
+  "variant": "d40_wide",
+  "note": "D/40, domain +-40 D across (blockage 1.25 %)",
+  "started": "2026-11-25 17:41:08",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=331136 maxSkew=1.8353599 skewFaces=0 maxNonOrtho=41.31629 severe70=0 qualityPasses=1 time=0:11.85 memKB=728916",
+  "meshSeconds": 25.9,
+  "cells": 331136,
+  "maxSkewness": 1.8353599,
+  "maxNonOrtho": 41.31629,
+  "setupProblems": [],
+  "solveSeconds": 770.9,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 3000,
+  "finalResiduals": {
+    "U": 0.00013892336,
+    "p": 2.0261326e-05
+  },
+  "time": "3000",
+  "results": {
+    "Cd": 1.525788057751595,
+    "eddy_L_over_D": 2.356483760179165
+  },
+  "comparison": [
+    {
+      "quantity": "Cd",
+      "value": 1.525788057751595,
+      "expected": 1.52,
+      "unit": "-",
+      "error": 0.0038079327313124776,
+      "tolerance": 0.05,
+      "ok": true
+    },
+    {
+      "quantity": "eddy_L_over_D",
+      "value": 2.356483760179165,
+      "expected": 2.25,
+      "unit": "-",
+      "error": 0.04732611563518437,
+      "tolerance": 0.1,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 799.4
+}

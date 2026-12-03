@@ -1,0 +1,54 @@
+{
+  "variant": "twod_d128_far",
+  "note": "2D mesher, cylinder cells D/128, 8 layers, domain -60..80 x +-60 D",
+  "started": "2026-11-26 21:11:44",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 576,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=58548 maxSkew=1.018454 skewFaces=0 maxNonOrtho=29.543891 severe70=0 qualityPasses=0 time=0:01.32 memKB=218836",
+  "meshSeconds": 7.0,
+  "cells": 58548,
+  "maxSkewness": 1.018454,
+  "maxNonOrtho": 29.543891,
+  "setupProblems": [],
+  "records": {},
+  "solveSeconds": 13416.1,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 273059,
+  "finalResiduals": {
+    "U": 0.0018259184,
+    "p": 0.96682914
+  },
+  "time": "78671.4611603",
+  "results": {
+    "Cd": 1.5648630506165884,
+    "eddy_L_over_D": 2.2902941093598574
+  },
+  "comparison": [
+    {
+      "quantity": "Cd",
+      "value": 1.5648630506165884,
+      "expected": 1.52,
+      "unit": "-",
+      "error": 0.029515164879334442,
+      "tolerance": 0.05,
+      "ok": true
+    },
+    {
+      "quantity": "eddy_L_over_D",
+      "value": 2.2902941093598574,
+      "expected": 2.25,
+      "unit": "-",
+      "error": 0.01790849304882553,
+      "tolerance": 0.1,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 13482.5
+}

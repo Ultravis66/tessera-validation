@@ -1,0 +1,63 @@
+{
+  "variant": "h12_legacy",
+  "note": "legacy (original cfMesh) layers",
+  "started": "2026-11-24 18:58:42",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=62424 maxSkew=0.91392986 skewFaces=0 maxNonOrtho=25.228141 severe70=0 qualityPasses=1 time=0:00.88 memKB=153804",
+  "meshSeconds": 6.7,
+  "cells": 62424,
+  "maxSkewness": 0.91392986,
+  "maxNonOrtho": 25.228141,
+  "setupProblems": [],
+  "solveSeconds": 6.6,
+  "solverExit": 0,
+  "converged": true,
+  "steps": 213,
+  "finalResiduals": {
+    "U": 9.534579e-08,
+    "p": 1.1224088e-08
+  },
+  "time": "213",
+  "results": {
+    "dpdx": 0.3981222460866391,
+    "u_max": 0.009811338968575,
+    "u_bulk": 0.004994865274647717
+  },
+  "comparison": [
+    {
+      "quantity": "dpdx",
+      "value": 0.3981222460866391,
+      "expected": 0.402325786415548,
+      "unit": "Pa/m",
+      "error": -0.010448100695606963,
+      "tolerance": 0.03,
+      "ok": true
+    },
+    {
+      "quantity": "u_max",
+      "value": 0.009811338968575,
+      "expected": 0.010038068523342016,
+      "unit": "m/s",
+      "error": -0.02258697021641066,
+      "tolerance": 0.03,
+      "ok": true
+    },
+    {
+      "quantity": "u_bulk",
+      "value": 0.004994865274647717,
+      "expected": 0.005019034261671008,
+      "unit": "m/s",
+      "error": -0.004815465638053704,
+      "tolerance": 0.01,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 13.7
+}

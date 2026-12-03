@@ -1,0 +1,53 @@
+{
+  "variant": "d40_cut",
+  "note": "D/40, 3 layers, cut cells (compare d40)",
+  "started": "2026-11-25 18:12:38",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=360484 maxSkew=1.6064564 skewFaces=0 maxNonOrtho=68.810267 severe70=0 qualityPasses=1 time=0:08.36 memKB=703044",
+  "meshSeconds": 16.6,
+  "cells": 360484,
+  "maxSkewness": 1.6064564,
+  "maxNonOrtho": 68.810267,
+  "setupProblems": [],
+  "solveSeconds": 640.0,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 3000,
+  "finalResiduals": {
+    "U": 0.00023398836,
+    "p": 1.5811703e-05
+  },
+  "time": "3000",
+  "results": {
+    "Cd": 1.572376847953741,
+    "eddy_L_over_D": 2.3149340821881284
+  },
+  "comparison": [
+    {
+      "quantity": "Cd",
+      "value": 1.572376847953741,
+      "expected": 1.52,
+      "unit": "-",
+      "error": 0.034458452601145384,
+      "tolerance": 0.05,
+      "ok": true
+    },
+    {
+      "quantity": "eddy_L_over_D",
+      "value": 2.3149340821881284,
+      "expected": 2.25,
+      "unit": "-",
+      "error": 0.0288595920836126,
+      "tolerance": 0.1,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 659.3
+}

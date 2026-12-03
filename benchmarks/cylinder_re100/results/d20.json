@@ -1,0 +1,53 @@
+{
+  "variant": "d20",
+  "note": "cylinder cells D/20",
+  "started": "2026-11-26 07:58:38",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=155180 maxSkew=1.8609681 skewFaces=0 maxNonOrtho=41.020195 severe70=0 qualityPasses=1 time=0:04.29 memKB=317008",
+  "meshSeconds": 9.4,
+  "cells": 155180,
+  "maxSkewness": 1.8609681,
+  "maxNonOrtho": 41.020195,
+  "setupProblems": [],
+  "solveSeconds": 2006.8,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 6798,
+  "finalResiduals": {
+    "U": 0.011149252,
+    "p": 0.010902655
+  },
+  "time": "102544.78486523",
+  "results": {
+    "strouhal": 0.16674606208347892,
+    "Cd_mean": 1.3677405762687658
+  },
+  "comparison": [
+    {
+      "quantity": "strouhal",
+      "value": 0.16674606208347892,
+      "expected": 0.165,
+      "unit": "-",
+      "error": 0.010582194445326732,
+      "tolerance": 0.03,
+      "ok": true
+    },
+    {
+      "quantity": "Cd_mean",
+      "value": 1.3677405762687658,
+      "expected": 1.34,
+      "unit": "-",
+      "error": 0.020701922588631114,
+      "tolerance": 0.05,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 2017.9
+}

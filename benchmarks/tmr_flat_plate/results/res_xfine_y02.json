@@ -1,0 +1,68 @@
+{
+  "variant": "res_xfine_y02",
+  "note": "wall-resolved, 2D mesher, plate cells 1 mm, first cell at most 0.002 mm, 20 layers ratio 1.25",
+  "started": "2026-11-29 13:07:35",
+  "cores": 2,
+  "surfaceChecks": {
+    "openEdges": 160,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=169190 maxSkew=1.3116267 skewFaces=0 maxNonOrtho=45.3598 severe70=0 qualityPasses=0 time=0:06.96 memKB=350020",
+  "meshSeconds": 13.8,
+  "cells": 169190,
+  "maxSkewness": 1.3116267,
+  "maxNonOrtho": 45.3598,
+  "setupProblems": [],
+  "records": {},
+  "solveSeconds": 2972.7,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 8000,
+  "finalResiduals": {
+    "U": 1.2518452e-07,
+    "p": 3.529556e-06,
+    "omega": 8.0125677e-10,
+    "k": 9.8526225e-10
+  },
+  "time": "8000",
+  "results": {
+    "Cf_x097": 0.0027032118137935227,
+    "Cf_x190": 0.002442497805803352,
+    "Cf_rms": 0.023998035152984487,
+    "uplus_rms_x097": 0.016043840181688664,
+    "yplus_first_x097": 0.1838210210365979
+  },
+  "comparison": [
+    {
+      "quantity": "Cf_x097",
+      "value": 0.0027032118137935227,
+      "expected": 0.00269085355,
+      "unit": "-",
+      "error": 0.004592692825487544,
+      "tolerance": 0.03,
+      "ok": true
+    },
+    {
+      "quantity": "Cf_rms",
+      "value": 0.023998035152984487,
+      "expected": 0.0,
+      "unit": "fraction",
+      "error": 0.023998035152984487,
+      "tolerance": 0.03,
+      "ok": true
+    },
+    {
+      "quantity": "uplus_rms_x097",
+      "value": 0.016043840181688664,
+      "expected": 0.0,
+      "unit": "fraction",
+      "error": 0.016043840181688664,
+      "tolerance": 0.02,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 2989.7
+}

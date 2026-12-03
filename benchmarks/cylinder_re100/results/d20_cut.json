@@ -1,0 +1,53 @@
+{
+  "variant": "d20_cut",
+  "note": "D/20, no layers, cut cells (compare d20)",
+  "started": "2026-11-26 13:40:32",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=224387 maxSkew=3.4242509 skewFaces=0 maxNonOrtho=70.87062 severe70=1 qualityPasses=1 time=0:03.82 memKB=487652",
+  "meshSeconds": 9.0,
+  "cells": 224387,
+  "maxSkewness": 3.4242509,
+  "maxNonOrtho": 70.87062,
+  "setupProblems": [],
+  "solveSeconds": 1903.3,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 5374,
+  "finalResiduals": {
+    "U": 0.011378497,
+    "p": 0.01151461
+  },
+  "time": "102544.78486523",
+  "results": {
+    "strouhal": 0.16655779598235942,
+    "Cd_mean": 1.36984484168514
+  },
+  "comparison": [
+    {
+      "quantity": "strouhal",
+      "value": 0.16655779598235942,
+      "expected": 0.165,
+      "unit": "-",
+      "error": 0.009441187771875253,
+      "tolerance": 0.03,
+      "ok": true
+    },
+    {
+      "quantity": "Cd_mean",
+      "value": 1.36984484168514,
+      "expected": 1.34,
+      "unit": "-",
+      "error": 0.02227226991428359,
+      "tolerance": 0.05,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 1914.6
+}

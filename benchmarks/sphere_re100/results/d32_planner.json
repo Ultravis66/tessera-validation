@@ -1,0 +1,53 @@
+{
+  "variant": "d32_planner",
+  "note": "D/32, constraint planner",
+  "started": "2026-11-24 22:46:13",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=54552 maxSkew=1.0847535 skewFaces=0 maxNonOrtho=27.849329 severe70=0 qualityPasses=1 time=0:01.13 memKB=177260",
+  "meshSeconds": 6.5,
+  "cells": 54552,
+  "maxSkewness": 1.0847535,
+  "maxNonOrtho": 27.849329,
+  "setupProblems": [],
+  "solveSeconds": 7.8,
+  "solverExit": 0,
+  "converged": true,
+  "steps": 212,
+  "finalResiduals": {
+    "U": 9.9005117e-07,
+    "p": 4.7535085e-07
+  },
+  "time": "212",
+  "results": {
+    "Cd": 1.083684490993125,
+    "wake_L_over_D": 0.8003493664209687
+  },
+  "comparison": [
+    {
+      "quantity": "Cd",
+      "value": 1.083684490993125,
+      "expected": 1.0917310910948732,
+      "unit": "-",
+      "error": -0.007370496422959369,
+      "tolerance": 0.05,
+      "ok": true
+    },
+    {
+      "quantity": "wake_L_over_D",
+      "value": 0.8003493664209687,
+      "expected": 0.88,
+      "unit": "-",
+      "error": -0.09051208361253563,
+      "tolerance": 0.1,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 14.7
+}

@@ -1,0 +1,53 @@
+{
+  "variant": "twod_fine",
+  "note": "2D mesher, plate cells 1.25 mm, 8 layers, domain 0.6 m high",
+  "started": "2026-11-25 15:54:43",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 136,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=32397 maxSkew=1.4975331 skewFaces=0 maxNonOrtho=43.851572 severe70=0 qualityPasses=0 time=0:00.81 memKB=151096",
+  "meshSeconds": 6.4,
+  "cells": 32397,
+  "maxSkewness": 1.4975331,
+  "maxNonOrtho": 43.851572,
+  "setupProblems": [],
+  "solveSeconds": 50.3,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 8000,
+  "finalResiduals": {
+    "U": 6.4081463e-08,
+    "p": 1.1500802e-06
+  },
+  "time": "8000",
+  "results": {
+    "Cf_x04": 0.0033824784630228323,
+    "Cf_x08": 0.0024132976224799526
+  },
+  "comparison": [
+    {
+      "quantity": "Cf_x04",
+      "value": 0.0033824784630228323,
+      "expected": 0.003295062808440019,
+      "unit": "-",
+      "error": 0.026529283253389168,
+      "tolerance": 0.05,
+      "ok": 1.0
+    },
+    {
+      "quantity": "Cf_x08",
+      "value": 0.0024132976224799526,
+      "expected": 0.002329961256283527,
+      "unit": "-",
+      "error": 0.03576727551656955,
+      "tolerance": 0.05,
+      "ok": 1.0
+    }
+  ],
+  "status": "PASS",
+  "seconds": 58.4
+}

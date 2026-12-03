@@ -1,0 +1,55 @@
+{
+  "variant": "h040_roe_cfl",
+  "note": "cells 40 mm; face flux Roe (densityFluid); implicit steps, Courant number from 5, between 1 and 50",
+  "started": "2026-11-27 04:59:59",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=6712 maxSkew=1.3543972 skewFaces=0 maxNonOrtho=18.128042 severe70=0 qualityPasses=1 time=0:00.51 memKB=119204",
+  "meshSeconds": 6.4,
+  "cells": 6712,
+  "maxSkewness": 1.3543972,
+  "maxNonOrtho": 18.128042,
+  "setupProblems": [],
+  "records": {},
+  "solveSeconds": 9.2,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 3000,
+  "finalResiduals": {
+    "rho": 1.4150271753449149e-14,
+    "rhoU": 1.9101005407488635e-14,
+    "rhoE": 1.3655547600521166e-14
+  },
+  "time": "3000",
+  "results": {
+    "p2_over_p1": 1.7077744972859612,
+    "shock_angle": 39.43631087458742
+  },
+  "comparison": [
+    {
+      "quantity": "p2_over_p1",
+      "value": 1.7077744972859612,
+      "expected": 1.7066,
+      "unit": "-",
+      "error": 0.0006882088866525881,
+      "tolerance": 0.02,
+      "ok": true
+    },
+    {
+      "quantity": "shock_angle",
+      "value": 39.43631087458742,
+      "expected": 39.3139,
+      "unit": "deg",
+      "error": 0.0031136792479866736,
+      "tolerance": 0.03,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 16.0
+}

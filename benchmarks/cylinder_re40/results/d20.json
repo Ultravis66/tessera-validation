@@ -1,0 +1,53 @@
+{
+  "variant": "d20",
+  "note": "cylinder cells D/20, 3 layers",
+  "started": "2026-11-25 17:29:56",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=101196 maxSkew=1.8563765 skewFaces=0 maxNonOrtho=41.26526 severe70=0 qualityPasses=1 time=0:04.46 memKB=297868",
+  "meshSeconds": 8.0,
+  "cells": 101196,
+  "maxSkewness": 1.8563765,
+  "maxNonOrtho": 41.26526,
+  "setupProblems": [],
+  "solveSeconds": 297.2,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 3000,
+  "finalResiduals": {
+    "U": 0.00076135912,
+    "p": 0.0002073233
+  },
+  "time": "3000",
+  "results": {
+    "Cd": 1.5391717954198592,
+    "eddy_L_over_D": 2.3358662547687508
+  },
+  "comparison": [
+    {
+      "quantity": "Cd",
+      "value": 1.5391717954198592,
+      "expected": 1.52,
+      "unit": "-",
+      "error": 0.012613023302538906,
+      "tolerance": 0.05,
+      "ok": true
+    },
+    {
+      "quantity": "eddy_L_over_D",
+      "value": 2.3358662547687508,
+      "expected": 2.25,
+      "unit": "-",
+      "error": 0.03816277989722256,
+      "tolerance": 0.1,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 306.3
+}

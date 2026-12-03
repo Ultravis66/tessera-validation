@@ -1,0 +1,58 @@
+{
+  "variant": "a00",
+  "note": "0 degrees by the direction of the free stream, disk of radius 50 chords, span 1, the same mesh for every angle",
+  "started": "2026-11-29 17:27:35",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=2501882 maxSkew=2.9957595 skewFaces=0 maxNonOrtho=79.650017 severe70=3 qualityPasses=1 time=0:32.77 memKB=3512324",
+  "meshSeconds": 66.8,
+  "cells": 2501882,
+  "maxSkewness": 2.9957595,
+  "maxNonOrtho": 79.650017,
+  "setupProblems": [],
+  "records": {},
+  "solveSeconds": 3034.6,
+  "solverExit": 0,
+  "converged": true,
+  "stoppedSteady": "the forces changed by less than 0.05 % over the last 300 iterations (most: force y, 0.0486 %; iteration 1097.0); stopped by work/revalidate/disk_steady.py: the net flow through the closed far field (zero plus noise) left out of the rule",
+  "steps": 1099,
+  "finalResiduals": {
+    "U": 5.2394224e-05,
+    "p": 5.6680097e-08,
+    "omega": 1.9844629e-09,
+    "k": 4.4622179e-09
+  },
+  "time": "1099",
+  "results": {
+    "Cl": 0.000590601501340636,
+    "Cd": 0.008015538573951106,
+    "Cl_swing": 4.2732328895029887e-07
+  },
+  "comparison": [
+    {
+      "quantity": "Cl",
+      "value": 0.000590601501340636,
+      "expected": 0.0,
+      "unit": "-",
+      "error": 0.000590601501340636,
+      "tolerance": 0.03,
+      "ok": true
+    },
+    {
+      "quantity": "Cd",
+      "value": 0.008015538573951106,
+      "expected": 0.00808,
+      "unit": "-",
+      "error": -0.007977899263476994,
+      "tolerance": 0.1,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 3101.7
+}

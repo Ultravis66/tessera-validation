@@ -1,0 +1,54 @@
+{
+  "variant": "d25_full",
+  "note": "D/25, whole sphere (no symmetry planes), second order, real-time marching",
+  "started": "2026-11-26 05:53:00",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=300796 maxSkew=2.1348312 skewFaces=0 maxNonOrtho=28.224723 severe70=0 qualityPasses=1 time=0:03.44 memKB=423228",
+  "meshSeconds": 8.2,
+  "cells": 300796,
+  "maxSkewness": 2.1348312,
+  "maxNonOrtho": 28.224723,
+  "setupProblems": [],
+  "solveSeconds": 572.3,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 6316,
+  "finalResiduals": {
+    "U": 0.0,
+    "rho": 0.0,
+    "e": 0.0
+  },
+  "time": "0.02",
+  "results": {
+    "standoff_over_D": 0.10813058440993684,
+    "p_stag_over_p_inf": 11.951041204046385
+  },
+  "comparison": [
+    {
+      "quantity": "standoff_over_D",
+      "value": 0.10813058440993684,
+      "expected": 0.10248305314106433,
+      "unit": "-",
+      "error": 0.05510697716137395,
+      "tolerance": 0.08,
+      "ok": 1.0
+    },
+    {
+      "quantity": "p_stag_over_p_inf",
+      "value": 11.951041204046385,
+      "expected": 12.060964701266624,
+      "unit": "-",
+      "error": -0.009113988801301652,
+      "tolerance": 0.02,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 581.4
+}

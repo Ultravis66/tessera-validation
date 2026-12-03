@@ -1,0 +1,55 @@
+{
+  "variant": "d50_second",
+  "note": "D/50, quarter model, second order (Minmod, limited gradients)",
+  "started": "2026-11-27 07:07:03",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=452450 maxSkew=1.8876578 skewFaces=0 maxNonOrtho=44.62381 severe70=0 qualityPasses=1 time=0:05.68 memKB=620944",
+  "meshSeconds": 14.3,
+  "cells": 452450,
+  "maxSkewness": 1.8876578,
+  "maxNonOrtho": 44.62381,
+  "setupProblems": [],
+  "records": {},
+  "solveSeconds": 875.6,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 5000,
+  "finalResiduals": {
+    "U": 0.0,
+    "rho": 0.0,
+    "e": 0.0
+  },
+  "time": "5000",
+  "results": {
+    "standoff_over_D": 0.10706659529171292,
+    "p_stag_over_p_inf": 11.831922033061929
+  },
+  "comparison": [
+    {
+      "quantity": "standoff_over_D",
+      "value": 0.10706659529171292,
+      "expected": 0.10248305314106433,
+      "unit": "-",
+      "error": 0.044724878993793266,
+      "tolerance": 0.08,
+      "ok": 1.0
+    },
+    {
+      "quantity": "p_stag_over_p_inf",
+      "value": 11.831922033061929,
+      "expected": 12.060964701266624,
+      "unit": "-",
+      "error": -0.01899041029285503,
+      "tolerance": 0.02,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 890.7
+}

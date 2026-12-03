@@ -1,0 +1,64 @@
+{
+  "variant": "h010_cut",
+  "note": "cells 10 mm, inviscid, cut cells with edges recovered (compare h010); 20 000 iterations: at 5 000 the mass flow was still swinging between 2 and 20 kg/s",
+  "started": "2026-11-26 04:31:23",
+  "cores": 16,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=57902 maxSkew=3.1963116 skewFaces=0 maxNonOrtho=73.281323 severe70=11 qualityPasses=1 time=0:01.53 memKB=228208",
+  "meshSeconds": 6.8,
+  "cells": 57902,
+  "maxSkewness": 3.1963116,
+  "maxNonOrtho": 73.281323,
+  "setupProblems": [],
+  "solveSeconds": 287.4,
+  "solverExit": 0,
+  "converged": false,
+  "steps": 20000,
+  "finalResiduals": {
+    "U": 0.0,
+    "rho": 0.0,
+    "e": 0.0
+  },
+  "time": "20000",
+  "results": {
+    "mass_flow": 14.612161593000002,
+    "shock_area_ratio": 1.4992072934797314,
+    "exit_p_over_p0": 0.7056999999999997
+  },
+  "comparison": [
+    {
+      "quantity": "mass_flow",
+      "value": 14.612161593000002,
+      "expected": 14.660903834845811,
+      "unit": "kg/s",
+      "error": -0.003324640990411524,
+      "tolerance": 0.015,
+      "ok": 1.0
+    },
+    {
+      "quantity": "shock_area_ratio",
+      "value": 1.4992072934797314,
+      "expected": 1.5,
+      "unit": "-",
+      "error": -0.0005284710135124252,
+      "tolerance": 0.04,
+      "ok": true
+    },
+    {
+      "quantity": "exit_p_over_p0",
+      "value": 0.7056999999999997,
+      "expected": 0.7057,
+      "unit": "-",
+      "error": -4.719667101991596e-16,
+      "tolerance": 0.01,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 295.3
+}

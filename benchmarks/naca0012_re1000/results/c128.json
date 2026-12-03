@@ -1,0 +1,55 @@
+{
+  "variant": "c128",
+  "note": "surface cells c/128 (snaps to c/160), 3 layers, snapped mesh",
+  "started": "2026-11-27 12:49:11",
+  "cores": 8,
+  "surfaceChecks": {
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "mesh": "PASS cells=553135 maxSkew=3.4417496 skewFaces=0 maxNonOrtho=82.87412 severe70=21 qualityPasses=5 time=3:09.59 memKB=1004148",
+  "meshSeconds": 220.7,
+  "cells": 553135,
+  "maxSkewness": 3.4417496,
+  "maxNonOrtho": 82.87412,
+  "setupProblems": [],
+  "records": {},
+  "solveSeconds": 982.5,
+  "solverExit": 0,
+  "converged": true,
+  "stoppedSteady": "the monitored values changed by less than 0.05 % over the last 300 iterations (most: force x, 0.0488 %; iteration 982)",
+  "steps": 984,
+  "finalResiduals": {
+    "U": 0.00073952684,
+    "p": 2.8239436e-06
+  },
+  "time": "984",
+  "results": {
+    "Cd": 0.11972034944507187,
+    "Cl": -4.920815283197246e-05
+  },
+  "comparison": [
+    {
+      "quantity": "Cd",
+      "value": 0.11972034944507187,
+      "expected": 0.12,
+      "unit": "-",
+      "error": -0.002330421291067697,
+      "tolerance": 0.06,
+      "ok": true
+    },
+    {
+      "quantity": "Cl",
+      "value": -4.920815283197246e-05,
+      "expected": 0.0,
+      "unit": "-",
+      "error": -4.920815283197246e-05,
+      "tolerance": 0.01,
+      "ok": true
+    }
+  ],
+  "status": "PASS",
+  "seconds": 1209.0
+}
