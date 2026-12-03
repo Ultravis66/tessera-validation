@@ -48,6 +48,17 @@ The supplied section and its two end conditions permit a spanwise-uniform soluti
 
 The [Q-criterion and pressure views](vortices/README.md) show the reconstructed medium 16° endpoint. The force and shear records identify its steady-iteration status.
 
+### How much of the separated flow is locally refined
+
+The wall column gives the area fraction of measured reversed upper-wall shear inside the upper-wall refinement box in the central ±0.15 m span band. The wake columns give the fraction of sampled points with a streamwise velocity deficit of at least 10% that lie inside the indicated box. They use a single span station, z/c = 0.0123. The inner wake box ends at x/c = 2.13. The outer wake box extends to y/c = 0.76. A clipped profile still exceeded the threshold at the end of the sampled line, so the measured extent is a lower bound.
+
+| Incidence | Grid | Reversed wall area in upper box | Inner wake at 1.10c | Inner wake at 1.50c | Outer wake at 2.50c | Measured deficit y/c at 2.50c |
+| ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 12° | Coarse | 100% | 100% | 100% | 100% | 0.190 to 0.250 |
+| 12° | Medium | 100% | 100% | 100% | 100% | 0.205 to 0.233 |
+| 16° | Coarse | 100% | 45% | 0% | 89% | 0.282 to 0.820 |
+| 16° | Medium | 100% | 28% | 8% | 78% | 0.440 to 0.850 (profile clipped) |
+
 ## Reproduce
 
 Use OpenFOAM Foundation 14, a matching [Tessera](https://github.com/Ultravis66/tessera) checkout with its OF14 build, Python 3.10 or newer, NumPy, VTK and Shapely. The mesh runner also uses the Python dependencies described by Tessera. Use a scratch path on a Linux filesystem. Each command makes a new directory and an existing case is protected from overwrite. Run one case at a time.
