@@ -86,6 +86,22 @@ The force comparisons above use a separate airfoil section with symmetry planes.
 
 ![Wing tip and surrounding cut-cell mesh](images/layer_methods/NACA_0012_naca0012_3.png)
 
+### Finite-wing flow at 16° and 24°
+
+![Midspan speed, streamlines and pressure at 16 and 24 degrees. The 24-degree field has a large upper-surface recirculation region extending into the wake.](finite_wing/contours/midspan_16_24.png)
+
+At Re = 6 million and aspect ratio 1.2, the converged 16° solution stayed
+attached along the upper surface at midspan. At 24°, **96.57%** and **95.95%**
+of the upper midspan area had reversed chordwise wall shear at steady iterations
+900 and 1000. Across the full upper span the corresponding areas were 82.75%
+and 86.05%. These measurements cover x/c = 0.05 to the trailing edge. Midspan
+denotes the central quarter of the span. The 24° forces still fluctuated.
+Mean lift coefficients over the last 50 iterations were 0.6252 at 16° and
+0.5973 at 24°. The snapshots show extensive separation at 24°; a precise
+stall angle or time-averaged post-stall lift remains unresolved.
+
+[Native fields and contour reproduction](finite_wing/contours/README.md).
+
 ### Finite-wing flow at 16° and 20°
 
 ![Midspan speed, streamlines and pressure coefficient at 16 and 20 degrees. At 20 degrees a broad recirculation region covers the upper surface.](finite_wing/contours/midspan_16_20.png)
@@ -96,8 +112,10 @@ region of separated flow. Reversed chordwise wall shear covered **0%** and
 **88.24%**, respectively, of the upper surface in the central quarter-span
 from x/c = 0.05 to the trailing edge. Mean lift coefficients over the final
 50 steady iterations were **0.6252** and **0.6308**. The 20° forces were
-still changing at iteration 1000. These fields show the change in flow
-between sampled angles; the precise aerodynamic stall angle remains unresolved.
+still changing at iteration 1000. Continuing that same 20° solve to iteration
+1600 reduced the reversed midspan area to **11.52%** and raised the last-50
+mean lift coefficient to **0.7614**. The force history remained unsettled.
+The 20° image captures the strongly separated state at iteration 1000.
 
 [Download both native slices and reproduce the figure](finite_wing/contours/README.md).
 

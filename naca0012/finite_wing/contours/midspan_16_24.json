@@ -1,0 +1,57 @@
+{
+  "U_inf_m_s": 88.65,
+  "gauge_p_inf_m2_s2": 0,
+  "x_over_c": [
+    -0.18,
+    1.5
+  ],
+  "y_over_c": [
+    -0.24,
+    0.43
+  ],
+  "z_m": 0,
+  "speed_colour_range": [
+    0,
+    2.2
+  ],
+  "Cp_colour_range": [
+    -4.0,
+    1.1
+  ],
+  "panels": [
+    {
+      "angle_deg": 16.0,
+      "description": "Attached at midspan",
+      "steady_iteration": "734",
+      "slice_sha256": "64fd3ef3b6c0af8bcd42bfb8d837b082b197e5eb333b0c5ccd44116aa181333e",
+      "cut_polygons": 16675,
+      "fluid_fraction_in_frame": 0.927834,
+      "speed_ratio_range_in_frame": [
+        0.023828262463212013,
+        2.1170387268066406
+      ],
+      "Cp_range_in_frame": [
+        -3.620720624923706,
+        1.0375040769577026
+      ],
+      "minimum_streamwise_velocity_ratio_in_sample": -0.19195760786533356
+    },
+    {
+      "angle_deg": 24.0,
+      "description": "Separated at midspan",
+      "steady_iteration": "1000",
+      "slice_sha256": "cc92115a9037065c81535e55a2fbe8a3e192f35671c04059c2625eaf6b6d2899",
+      "cut_polygons": 16675,
+      "fluid_fraction_in_frame": 0.927834,
+      "speed_ratio_range_in_frame": [
+        0.01554633304476738,
+        1.5861910581588745
+      ],
+      "Cp_range_in_frame": [
+        -1.7237036228179932,
+        1.0312384366989136
+      ],
+      "minimum_streamwise_velocity_ratio_in_sample": -0.6482053995132446
+    }
+  ]
+}
