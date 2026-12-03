@@ -28,6 +28,8 @@ curve is for the tripped airfoil section. The exposed-tip wing also generates
 induced drag. At 20° and 24°, its forces did not settle. The vertical bars
 show their final iteration ranges. [Data and plotting instructions](comparison/README.md).
 
+[Disk at the measured peak-lift angle of 17.13°](disk/stall-17p13/README.md) gives lift and drag against the tripped section data.
+
 ## A cut through the middle of the disk mesh
 
 ![Fine disk mesh at midspan, showing the complete section and local cell rows at the nose, upper wall and trailing edge.](comparison/grid/fine-midspan.png)
