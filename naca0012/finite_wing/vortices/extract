@@ -4,6 +4,11 @@ set -euo pipefail
 case_dir=$(realpath "$1")
 iter=$2
 out=$(realpath -m "$3")
+case ${4:-wing} in
+    wing) speed=88.65; patches="upper lower tip" ;;
+    disk) speed=88.6530612244898; patches="upper lower" ;;
+    *) echo "geometry must be wing or disk" >&2; exit 2 ;;
+esac
 mkdir -p "$out"
 work=$(mktemp -d "$out/extract-XXXXXX")
 mkdir "$work/system" "$work/constant" "$work/$iter"
@@ -12,7 +17,7 @@ ln -s "$case_dir/constant/polyMesh" "$work/constant/polyMesh"
 cp "$case_dir/system/"{controlDict,fvSchemes,fvSolution} "$work/system/"
 foamPostProcess -case "$work" -time "$iter" -func Q > "$out/log.Q" 2>&1
 test -s "$work/$iter/Q"
-cat > "$work/system/vortexSurfaces" <<'DICT'
+cat > "$work/system/vortexSurfaces" <<DICT
 type surfaces;
 libs ("libsampling.so");
 fields (U p);
@@ -23,18 +28,18 @@ surfaces
     wing
     {
         type patch;
-        patches (upper lower tip);
+        patches ($patches);
         interpolate true;
     }
 }
 DICT
-python3 - "$work/system/vortexSurfaces" <<'PY'
+python3 - "$work/system/vortexSurfaces" "$speed" <<'PY'
 import sys
 from pathlib import Path
 p=Path(sys.argv[1]);s=p.read_text().rstrip();s=s[:-1]
-# Qstar = Q c^2/U_inf^2, 1 m chord, 88.65 m/s
+# Qstar = Q c^2/U_inf^2 for a 1 m chord.
 for tag,level in [('q05',.5),('q2',2),('q8',8)]:
- s+=f'    {tag}\n    {{\n        type isoSurface;\n        isoField Q;\n        isoValue {level*88.65**2:.9f};\n        interpolate true;\n    }}\n'
+ s+=f'    {tag}\n    {{\n        type isoSurface;\n        isoField Q;\n        isoValue {level*float(sys.argv[2])**2:.9f};\n        interpolate true;\n    }}\n'
 p.write_text(s+'}\n')
 PY
 foamPostProcess -case "$work" -time "$iter" -func vortexSurfaces -fields '(U p Q)' > "$out/log.surfaces" 2>&1

@@ -1,0 +1,10 @@
+{
+  "angle_deg": 16.0,
+  "iteration": 2000,
+  "U_inf_m_s": 88.65306122448979,
+  "level": "medium",
+  "cells": 2308131,
+  "force_status": "unsettled",
+  "CL": 0.7859048322350406,
+  "CD": 0.16472506646560728
+}
