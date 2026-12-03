@@ -1,0 +1,323 @@
+{
+  "coarse": {
+    "cells": 485477,
+    "meshing_seconds": 15,
+    "regular": {
+      "ok": true,
+      "failedChecks": 0,
+      "cells": 485477,
+      "maxSkew": 3.342899804025013,
+      "maxNonOrtho": 83.44303192963919,
+      "severeNonOrtho": 274
+    },
+    "extended": {
+      "ok": false,
+      "failedChecks": 5,
+      "cells": 485477,
+      "maxSkew": 3.342899804025013,
+      "maxNonOrtho": 83.44303192963919,
+      "severeNonOrtho": 274,
+      "faceTets": 24,
+      "smallDeterminant": 48227,
+      "concave": 8189,
+      "lowWeight": 399,
+      "lowVolRatio": 224,
+      "faceTetTests": 32
+    },
+    "boundary_audit": {
+      "cells": 485477,
+      "status": "PASS cells=485477 maxSkew=3.3428998040250129 skewFaces=0 maxNonOrtho=83.44303192963919 severe70=274 qualityPasses=1 time=0:14.76 memKB=1047784",
+      "shared_symmetry_points": 0,
+      "patches": {
+        "FarField": {
+          "faces": 1584,
+          "area_m2": 157.06761192368168,
+          "source_area_m2": 157.07165793558283,
+          "area_error_pct": -0.00257590195095192,
+          "minimum_radius_m": 24.99571963896218,
+          "maximum_radius_m": 24.999997479278584
+        },
+        "Symmetry": {
+          "faces": 41265,
+          "area_m2": 1962.978930102213,
+          "source_area_m2": 1963.0149887663754,
+          "area_error_pct": -0.0018369021310915556,
+          "plane_error_m": 3.6548541970660153e-13,
+          "missing_pct": 0.0018383718630420505,
+          "excess_pct": 1.4697319597803783e-06,
+          "overlap_pct": 8.108016175173726e-14,
+          "rim_hausdorff_m": 0.00824164194825535
+        },
+        "Symmetry1": {
+          "faces": 41357,
+          "area_m2": 1962.9795835775765,
+          "source_area_m2": 1963.0149887663754,
+          "area_error_pct": -0.0018036127590215223,
+          "plane_error_m": 3.774758283725532e-13,
+          "missing_pct": 0.0018052205902626616,
+          "excess_pct": 1.607831229344024e-06,
+          "overlap_pct": 1.158288025024818e-14,
+          "rim_hausdorff_m": 0.0037128682042091264
+        },
+        "lower": {
+          "faces": 7938,
+          "area_m2": 1.0195461160595682,
+          "source_area_m2": 1.0197654931275255,
+          "area_error_pct": -0.02151250159332374,
+          "nose_median_sqrt_area_mm": 3.2256229279538235,
+          "midchord_median_sqrt_area_mm": 15.602407861233738,
+          "aft_median_sqrt_area_mm": 14.767740117849963
+        },
+        "upper": {
+          "faces": 7859,
+          "area_m2": 1.0193001578463874,
+          "source_area_m2": 1.0197654931275255,
+          "area_error_pct": -0.04563159709503051,
+          "nose_median_sqrt_area_mm": 3.205225374124303,
+          "midchord_median_sqrt_area_mm": 15.602825647086267,
+          "aft_median_sqrt_area_mm": 14.81001701632084
+        }
+      },
+      "failures": [],
+      "passed": true
+    },
+    "layers": {
+      "upper": {
+        "sampled": 4000,
+        "layersMedian": 14,
+        "areaWithLayersPct": 99.12605774043647,
+        "areaWithAllLayersPct": 90.5610685061975,
+        "firstLayer": 9.984910114033626e-05,
+        "firstLayerP5": 9.263514497398945e-05,
+        "firstLayerP95": 0.0001000711790514202,
+        "stack": 0.010014170479311208,
+        "jumpToNextCell": 4.493040404050647
+      },
+      "lower": {
+        "sampled": 4000,
+        "layersMedian": 14,
+        "areaWithLayersPct": 99.35728954083125,
+        "areaWithAllLayersPct": 91.85683914564095,
+        "firstLayer": 9.985268026839444e-05,
+        "firstLayerP5": 9.208333014649507e-05,
+        "firstLayerP95": 0.00010006895473545387,
+        "stack": 0.010014955360120953,
+        "jumpToNextCell": 4.461130654420213
+      }
+    }
+  },
+  "medium": {
+    "cells": 2308131,
+    "meshing_seconds": 137,
+    "regular": {
+      "ok": true,
+      "failedChecks": 0,
+      "cells": 2308131,
+      "maxSkew": 3.479870207198827,
+      "maxNonOrtho": 80.41968027137405,
+      "severeNonOrtho": 271
+    },
+    "extended": {
+      "ok": false,
+      "failedChecks": 5,
+      "cells": 2308131,
+      "maxSkew": 3.479870207198827,
+      "maxNonOrtho": 80.41968027137405,
+      "severeNonOrtho": 271,
+      "faceTets": 162,
+      "smallDeterminant": 67790,
+      "concave": 34326,
+      "lowWeight": 928,
+      "lowVolRatio": 234,
+      "faceTetTests": 173
+    },
+    "boundary_audit": {
+      "cells": 2308131,
+      "status": "PASS cells=2308131 maxSkew=3.479870207198827 skewFaces=0 maxNonOrtho=80.419680271374048 severe70=271 qualityPasses=2 time=2:17.54 memKB=4342756",
+      "shared_symmetry_points": 0,
+      "patches": {
+        "FarField": {
+          "faces": 1584,
+          "area_m2": 157.06761192368168,
+          "source_area_m2": 157.07165793558283,
+          "area_error_pct": -0.00257590195095192,
+          "minimum_radius_m": 24.99571963896218,
+          "maximum_radius_m": 24.999997479278584
+        },
+        "Symmetry": {
+          "faces": 58657,
+          "area_m2": 1962.9788849576637,
+          "source_area_m2": 1963.0149887663754,
+          "area_error_pct": -0.0018392018868107485,
+          "plane_error_m": 0.0,
+          "missing_pct": 0.0018395120335970294,
+          "excess_pct": 3.101467935781199e-07,
+          "overlap_pct": 1.3899456300297817e-13,
+          "rim_hausdorff_m": 0.002864422575956554
+        },
+        "Symmetry1": {
+          "faces": 58752,
+          "area_m2": 1962.9796103776403,
+          "source_area_m2": 1963.0149887663754,
+          "area_error_pct": -0.0018022475089418677,
+          "plane_error_m": 3.785860513971784e-13,
+          "missing_pct": 0.0018026608235621603,
+          "excess_pct": 4.133146315710253e-07,
+          "overlap_pct": 9.266304200198544e-14,
+          "rim_hausdorff_m": 0.002189976929075372
+        },
+        "lower": {
+          "faces": 28139,
+          "area_m2": 1.0199284661244599,
+          "source_area_m2": 1.0197654931275255,
+          "area_error_pct": 0.015981419064736713,
+          "nose_median_sqrt_area_mm": 1.6455190470086833,
+          "midchord_median_sqrt_area_mm": 7.77403178801009,
+          "aft_median_sqrt_area_mm": 7.39612481401233
+        },
+        "upper": {
+          "faces": 28005,
+          "area_m2": 1.0197128359789298,
+          "source_area_m2": 1.0197654931275255,
+          "area_error_pct": -0.005163652717277145,
+          "nose_median_sqrt_area_mm": 1.6419806748571848,
+          "midchord_median_sqrt_area_mm": 7.77468846457094,
+          "aft_median_sqrt_area_mm": 7.396271133414691
+        }
+      },
+      "failures": [],
+      "passed": true
+    },
+    "layers": {
+      "upper": {
+        "sampled": 4000,
+        "layersMedian": 14,
+        "areaWithLayersPct": 99.90963015127727,
+        "areaWithAllLayersPct": 96.16755234916418,
+        "firstLayer": 9.974415624843792e-05,
+        "firstLayerP5": 5.5414970062181477e-05,
+        "firstLayerP95": 0.00010006098816932039,
+        "stack": 0.009821371270813745,
+        "jumpToNextCell": 2.431125854154535
+      },
+      "lower": {
+        "sampled": 4000,
+        "layersMedian": 14,
+        "areaWithLayersPct": 99.87896904047574,
+        "areaWithAllLayersPct": 96.74527024296947,
+        "firstLayer": 9.989878716164068e-05,
+        "firstLayerP5": 5.607556399018579e-05,
+        "firstLayerP95": 0.00010009870577682596,
+        "stack": 0.009863062363264754,
+        "jumpToNextCell": 2.302129630924827
+      }
+    }
+  },
+  "fine": {
+    "cells": 14114199,
+    "meshing_seconds": 611,
+    "regular": {
+      "ok": true,
+      "failedChecks": 0,
+      "cells": 14114199,
+      "maxSkew": 3.3247027206581503,
+      "maxNonOrtho": 77.32929402757834,
+      "severeNonOrtho": 529
+    },
+    "extended": {
+      "ok": false,
+      "failedChecks": 5,
+      "cells": 14114199,
+      "maxSkew": 3.3247027206581503,
+      "maxNonOrtho": 77.32929402757834,
+      "severeNonOrtho": 529,
+      "faceTets": 419,
+      "smallDeterminant": 74866,
+      "concave": 102448,
+      "lowWeight": 931,
+      "lowVolRatio": 169,
+      "faceTetTests": 454
+    },
+    "boundary_audit": {
+      "cells": 14114199,
+      "status": "PASS cells=14114199 maxSkew=3.3247027206581503 skewFaces=0 maxNonOrtho=77.329294027578342 severe70=529 qualityPasses=2 time=10:13.81 memKB=25337000",
+      "shared_symmetry_points": 0,
+      "patches": {
+        "FarField": {
+          "faces": 1584,
+          "area_m2": 157.06761192368168,
+          "source_area_m2": 157.07165793558283,
+          "area_error_pct": -0.00257590195095192,
+          "minimum_radius_m": 24.99571963896218,
+          "maximum_radius_m": 24.999997479278584
+        },
+        "Symmetry": {
+          "faces": 118346,
+          "area_m2": 1962.9789093574127,
+          "source_area_m2": 1963.0149887663754,
+          "area_error_pct": -0.0018379589136641172,
+          "plane_error_m": 0.0,
+          "missing_pct": 0.0018380364528364766,
+          "excess_pct": 7.753917267962908e-08,
+          "overlap_pct": 6.949728150148909e-14,
+          "rim_hausdorff_m": 0.0021886807799984882
+        },
+        "Symmetry1": {
+          "faces": 117179,
+          "area_m2": 1962.979613808794,
+          "source_area_m2": 1963.0149887663754,
+          "area_error_pct": -0.0018020727189482777,
+          "plane_error_m": 3.6193270602780103e-13,
+          "missing_pct": 0.001802152787548027,
+          "excess_pct": 8.006861296584435e-08,
+          "overlap_pct": 3.474864075074454e-14,
+          "rim_hausdorff_m": 0.002189976929075372
+        },
+        "lower": {
+          "faces": 99571,
+          "area_m2": 1.0197759138792863,
+          "source_area_m2": 1.0197654931275255,
+          "area_error_pct": 0.0010218772679593258,
+          "nose_median_sqrt_area_mm": 0.8408117885404163,
+          "midchord_median_sqrt_area_mm": 3.839767715718748,
+          "aft_median_sqrt_area_mm": 3.6958623537033444
+        },
+        "upper": {
+          "faces": 99321,
+          "area_m2": 1.0197564501005154,
+          "source_area_m2": 1.0197654931275255,
+          "area_error_pct": -0.0008867751528196521,
+          "nose_median_sqrt_area_mm": 0.8395109348460709,
+          "midchord_median_sqrt_area_mm": 3.844321731693167,
+          "aft_median_sqrt_area_mm": 3.698100472059321
+        }
+      },
+      "failures": [],
+      "passed": true
+    },
+    "layers": {
+      "upper": {
+        "sampled": 4000,
+        "layersMedian": 14,
+        "areaWithLayersPct": 99.94247316119183,
+        "areaWithAllLayersPct": 98.42806583544743,
+        "firstLayer": 9.996053220295377e-05,
+        "firstLayerP5": 9.951520740639493e-06,
+        "firstLayerP95": 0.00010016490275973589,
+        "stack": 0.010002033302008538,
+        "jumpToNextCell": 0.9743940410015113
+      },
+      "lower": {
+        "sampled": 4000,
+        "layersMedian": 14,
+        "areaWithLayersPct": 99.82051647636096,
+        "areaWithAllLayersPct": 97.65051630764474,
+        "firstLayer": 9.993326122866555e-05,
+        "firstLayerP5": 7.867792414965984e-06,
+        "firstLayerP95": 0.0001000215890427629,
+        "stack": 0.009826144863115633,
+        "jumpToNextCell": 1.0172734205302743
+      }
+    }
+  }
+}

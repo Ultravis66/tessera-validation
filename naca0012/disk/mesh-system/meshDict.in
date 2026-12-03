@@ -1,0 +1,45 @@
+FoamFile
+{
+    format ascii;
+    class dictionary;
+    object meshDict;
+}
+surfaceFile "constant/disk.fms";
+maxCellSize 0.25;
+renameBoundary
+{
+    newPatchNames
+    {
+        upper { newName upper; type wall; }
+        lower { newName lower; type wall; }
+        Symmetry { newName Symmetry; type symmetryPlane; }
+        Symmetry1 { newName Symmetry1; type symmetryPlane; }
+        FarField { newName FarField; type patch; }
+    }
+}
+cutCell { enabled false; }
+boundaryLayers
+{
+    boundaryLayerArchitecture constraintPlanner;
+    patchBoundaryLayers
+    {
+        upper { nLayers 14; }
+        lower { nLayers 14; }
+    }
+    thicknessRatio 1.2;
+    maxFirstLayerThickness 0.0001;
+    targetLayerThickness 0.01;
+}
+localRefinement
+{
+    upper { cellSize @wall@; }
+    lower { cellSize @wall@; }
+}
+objectRefinements
+{
+    near { type box; centre (1.0 0.0 0); lengthX 3; lengthY 1.3; lengthZ 1.1; cellSize 0.0625; }
+    wake { type box; centre (2.1 0.32 0); lengthX 3.4; lengthY 0.88; lengthZ 1.1; cellSize @wake@; }
+    upperFlow { type box; centre (0.63 0.050 0); lengthX 1.30; lengthY 0.17; lengthZ 1.1; cellSize @upper@; }
+    nearWake { type box; centre (1.55 0.070 0); lengthX 1.16; lengthY 0.16; lengthZ 1.1; cellSize @upper@; }
+    nose { type box; centre (0.005 0 0); lengthX 0.025; lengthY 0.025; lengthZ 1.1; cellSize @nose@; }
+}

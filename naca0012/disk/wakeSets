@@ -1,0 +1,15 @@
+wakeProfiles
+{
+    type sets;
+    libs ("libsampling.so");
+    writeControl writeTime;
+    interpolationScheme cell;
+    setFormat raw;
+    fields (U);
+    sets
+    {
+        x110 { type lineUniform; axis y; start (1.1 -0.30 0.0123); end (1.1 0.85 0.0123); nPoints 461; }
+        x150 { type lineUniform; axis y; start (1.5 -0.30 0.0123); end (1.5 0.85 0.0123); nPoints 461; }
+        x250 { type lineUniform; axis y; start (2.5 -0.30 0.0123); end (2.5 0.85 0.0123); nPoints 461; }
+    }
+}
