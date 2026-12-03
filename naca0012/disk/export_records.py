@@ -14,7 +14,7 @@ from flow import forces
 def write_gzip_csv(path, columns, rows):
     with path.open("wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as gz:
         with io.TextIOWrapper(gz, newline="") as stream:
-            writer = csv.writer(stream)
+            writer = csv.writer(stream, lineterminator="\n")
             writer.writerow(columns)
             writer.writerows(rows)
 

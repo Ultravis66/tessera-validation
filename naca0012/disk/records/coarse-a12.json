@@ -1,0 +1,97 @@
+{
+  "angle_deg": 12.0,
+  "level": "coarse",
+  "cells": 485477,
+  "speed_m_s": 88.65306122448979,
+  "max_iterations": 2000,
+  "ranks": 16,
+  "CL": 1.2547275698388298,
+  "CD": 0.030950129117243527,
+  "CD_pressure": 0.025452453190200768,
+  "CD_viscous": 0.005497675927042762,
+  "CL_window_shift": 0.0003549700069735984,
+  "CL_window_range": 0.00021281323929556173,
+  "CD_window_shift": 1.5599846768011433e-05,
+  "CD_window_range": 1.4746005591110417e-05,
+  "iterations": 1309,
+  "force_stable": true,
+  "residuals": {
+    "Ux": 2.0672301e-07,
+    "Uy": 1.5864073e-07,
+    "Uz": 1.8352698e-05,
+    "p": 9.7097607e-06,
+    "omega": 1.1592037e-07,
+    "k": 1.6944507e-07
+  },
+  "native_converged": false,
+  "wall_seconds": 445.0,
+  "force_stop_requested": true,
+  "status": "force-stable only",
+  "upper_reversed_area_pct": 2.5998978116256333,
+  "midspan_reversed_area_pct": 1.5496669707364696,
+  "trailing_reversal_start_xc": 0.98,
+  "trailing_reversal_status": "resolved",
+  "upper_midspan_yp": 10.905559040859222,
+  "fore_midspan_signed_Cf": 0.0037120550320821327,
+  "minimum_bin_area_m2": 0.0038588545682385544,
+  "wake_profiles": {
+    "x110": {
+      "x_over_c": 1.1,
+      "span_z_over_c": 0.0123,
+      "maximum_deficit": 0.36446748399460027,
+      "maximum_deficit_y_over_c": 0.0175,
+      "strong_deficit_samples": 57,
+      "strong_deficit_y_min": 1.6608834e-17,
+      "strong_deficit_y_max": 0.14,
+      "fraction_strong_samples_in_inner_box": 1.0,
+      "fraction_strong_samples_in_outer_box": 1.0,
+      "positive_deficit_integral_c": 0.049513572588955335,
+      "sample_touches_limit": false
+    },
+    "x150": {
+      "x_over_c": 1.5,
+      "span_z_over_c": 0.0123,
+      "maximum_deficit": 0.19996968198248655,
+      "maximum_deficit_y_over_c": 0.0475,
+      "strong_deficit_samples": 25,
+      "strong_deficit_y_min": 0.0325,
+      "strong_deficit_y_max": 0.0925,
+      "fraction_strong_samples_in_inner_box": 1.0,
+      "fraction_strong_samples_in_outer_box": 1.0,
+      "positive_deficit_integral_c": 0.033279801306015676,
+      "sample_touches_limit": false
+    },
+    "x250": {
+      "x_over_c": 2.5,
+      "span_z_over_c": 0.0123,
+      "maximum_deficit": 0.10517915972512815,
+      "maximum_deficit_y_over_c": 0.19,
+      "strong_deficit_samples": 25,
+      "strong_deficit_y_min": 0.19,
+      "strong_deficit_y_max": 0.25,
+      "fraction_strong_samples_in_inner_box": 0.0,
+      "fraction_strong_samples_in_outer_box": 1.0,
+      "positive_deficit_integral_c": 0.023310071725146972,
+      "sample_touches_limit": false
+    }
+  },
+  "reversed_midspan_wall_area_in_upper_box_pct": 100.0,
+  "endpoint_pressure_drag": {
+    "wall_segments": {
+      "lower": {
+        "nose": -0.007958786350192917,
+        "fore": 0.05213281693182222,
+        "mid": 0.008891799279561215,
+        "aft": 0.0023106797739235367
+      },
+      "upper": {
+        "nose": -0.1394501824963929,
+        "fore": 0.059630150709338296,
+        "mid": 0.04864539039272255,
+        "aft": 0.0012455562068798191
+      }
+    },
+    "sum_CD_pressure": 0.025447424447661827,
+    "native_CD_pressure": 0.02544742485622803
+  }
+}

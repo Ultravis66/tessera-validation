@@ -14,6 +14,17 @@ Spacing is the median square root of upper-wall face area within fixed chord reg
 
 The two planes have disjoint vertex sets, with maximum out-of-plane errors below 4 × 10⁻¹³ m. The cylinder radius lies between 24.9957 and 25.0000 m on all grids. Local airfoil-rim discrepancies are larger than the plane error. The maximum symmetry-rim Hausdorff distances across the pair are 8.24, 2.86 and 2.19 mm. The mesh image, source-overlay, and measured spacing show where this matters. [Grid detail](../comparison/grid/README.md) and [machine-readable checks](mesh-results.json).
 
+## Matched-incidence CFD
+
+The table contains 2 completed native runs. Coefficients are means over the final 75 iterations. The drag difference uses the tripped section measurement at the same incidence. A dash in the x/c column means the trailing-edge reversal criterion was unresolved.
+
+| Incidence | Grid | Steps | CL | CD | Pressure CD | Viscous CD | CD vs tunnel | Midspan reversal x/c | Force window |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 12° | Coarse | 1,309 | 1.25473 | 0.030950 | 0.025452 | 0.005498 | +138.6% | 0.98 | Stable |
+| 12° | Medium | 1,527 | 1.26282 | 0.023747 | 0.018200 | 0.005547 | +83.1% | — | Stable |
+
+The [coefficient table](results.csv) includes the force-window shifts and ranges, initial equation residuals, measured y⁺, and native solver stop verdict. The [run records](records/) include complete force histories and endpoint shear, wake and pressure-drag measurements. The [wind-tunnel reference](../comparison/README.md) gives the sources and comparison conditions.
+
 ## Reproduce
 
 Use OpenFOAM Foundation 14, a matching [Tessera](https://github.com/Ultravis66/tessera) checkout with its OF14 build, Python 3.10 or newer, NumPy, VTK and Shapely. The mesh runner also uses the Python dependencies described by Tessera. Use a scratch path on a Linux filesystem. Each command makes a new directory; an existing case is protected from overwrite. Run one case at a time.

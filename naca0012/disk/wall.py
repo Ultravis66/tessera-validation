@@ -83,7 +83,7 @@ def summarize(case, tessera):
             )
         )
     with (case / "upper-shear.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=bins[0])
+        w = csv.DictWriter(f, fieldnames=bins[0], lineterminator="\n")
         w.writeheader()
         w.writerows(bins)
     # A full end bin must be measured. Report only contiguous bins connected to the trailing edge.
@@ -104,6 +104,16 @@ def summarize(case, tessera):
         upper_midspan_yp=average(yp, mid),
         fore_midspan_signed_Cf=average(cf, calibration),
         minimum_bin_area_m2=min(b["sampled_area_m2"] for b in bins),
+    )
+    from pressure import regions
+
+    result["endpoint_pressure_drag"] = regions(
+        case,
+        t,
+        result["angle_deg"],
+        result["speed_m_s"],
+        (points, off, ids),
+        read_patches(pm / "boundary"),
     )
     from wake import summarize as wake_profiles
 
