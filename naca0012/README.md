@@ -15,8 +15,22 @@ Tolerances, fixed before the runs: lift 5 %, drag 10 % (at 0 degrees the lift is
 | 3D, offset layers | **pass**: lift 0.000, drag −0.3 % | lift +8.2 %, drag +7.0 % | lift +6.0 %, drag +10.9 % | lift +7.0 %, drag +12.7 % | lift +11.8 %, drag +15.3 % |
 | 2D, wall-resolved | | | lift +8.4 %, drag −14.2 % | **pass**: lift +4.3 %, drag +1.0 % | |
 
-The honest summary: **no set-up passes over the whole range yet.** Both 3D layer methods are close up to
-10 degrees, typically within 4 to 8 % in lift and 1 to 13 % in drag, and each passes at some angles.
+## Campaign conclusion
+
+This campaign is complete. For the symmetry slab with cut cells and Legacy
+Enhanced layers, drag was within the ±10% experimental target at 0°, 4° and
+8°. Lift and drag both met their targets at 0° and 8°. At 10° and 12°, drag
+was 12.4% and 36% high, respectively. The 8° section case provides a
+regression reference with measured lift and drag.
+
+For the separate finite wing of aspect ratio 1.2, the 0–4° lift slope fell
+between measurements on two similar wings. Its 0° drag coefficient of
+0.00967 was about 20% above the section measurement of 0.00808. Assigning
+a drag accuracy to the finite wing requires measurements on a comparable
+wing at the same Reynolds number. The saved fields show attached flow at
+midspan at 16° and widespread separation at 24°. Unsettled high-angle
+forces leave the precise stall angle open.
+[Finite-wing results and contours](finite_wing/README.md).
 
 ## 3D mesher: the angle sweep
 
