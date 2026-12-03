@@ -27,6 +27,15 @@ The table contains 4 completed native runs. Coefficients are means over the fina
 
 The [coefficient table](results.csv) includes the force-window shifts and ranges, initial equation residuals, measured y⁺, and native solver stop verdict. The [run records](records/) include complete force histories and endpoint shear, wake and pressure-drag measurements. The [wind-tunnel reference](../comparison/README.md) gives the sources and comparison conditions.
 
+### Where the 12° pressure drag changes
+
+Each entry integrates the signed pressure force along the freestream over both airfoil walls at the reconstructed endpoint. The forward region produces thrust and largely cancels the downstream pressure drag. The summed pressure force agrees with the native endpoint monitor.
+
+| Grid | x/c < 0.05 | 0.05–0.40 | 0.40–0.80 | x/c ≥ 0.80 | Total pressure CD |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Coarse | -0.147409 | +0.111763 | +0.057537 | +0.003556 | +0.025447 |
+| Medium | -0.154709 | +0.110820 | +0.059940 | +0.002139 | +0.018189 |
+
 ### Spanwise separation at 16°
 
 The supplied section and its two end conditions permit a spanwise-uniform solution. The table compares the area in chordwise reverse shear on each span half and on the central ±0.15 m band. A strongly one-sided state requires the full span to interpret its integrated loads.
