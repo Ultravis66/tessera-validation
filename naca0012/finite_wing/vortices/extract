@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Use an OpenFOAM 14 environment. Arguments: reconstructed case, iteration, output.
+set -euo pipefail
+case_dir=$(realpath "$1")
+iter=$2
+out=$(realpath -m "$3")
+mkdir -p "$out"
+work=$(mktemp -d "$out/extract-XXXXXX")
+mkdir "$work/system" "$work/constant" "$work/$iter"
+for file in U p; do ln -s "$case_dir/$iter/$file" "$work/$iter/$file"; done
+ln -s "$case_dir/constant/polyMesh" "$work/constant/polyMesh"
+cp "$case_dir/system/"{controlDict,fvSchemes,fvSolution} "$work/system/"
+foamPostProcess -case "$work" -time "$iter" -func Q > "$out/log.Q" 2>&1
+test -s "$work/$iter/Q"
+cat > "$work/system/vortexSurfaces" <<'DICT'
+type surfaces;
+libs ("libsampling.so");
+fields (U p);
+surfaceFormat vtk;
+interpolationScheme cellPoint;
+surfaces
+{
+    wing
+    {
+        type patch;
+        patches (upper lower tip);
+        interpolate true;
+    }
+}
+DICT
+python3 - "$work/system/vortexSurfaces" <<'PY'
+import sys
+from pathlib import Path
+p=Path(sys.argv[1]);s=p.read_text().rstrip();s=s[:-1]
+# Qstar = Q c^2/U_inf^2, 1 m chord, 88.65 m/s
+for tag,level in [('q05',.5),('q2',2),('q8',8)]:
+ s+=f'    {tag}\n    {{\n        type isoSurface;\n        isoField Q;\n        isoValue {level*88.65**2:.9f};\n        interpolate true;\n    }}\n'
+p.write_text(s+'}\n')
+PY
+foamPostProcess -case "$work" -time "$iter" -func vortexSurfaces -fields '(U p Q)' > "$out/log.surfaces" 2>&1
+for tag in wing q05 q2 q8; do
+    src=$(find "$work/postProcessing" -name "$tag.vtk" -type f)
+    test -s "$src"
+    mv "$src" "$out/$tag.vtk"
+done
