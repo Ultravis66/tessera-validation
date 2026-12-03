@@ -68,11 +68,14 @@ midspan at 16° and widespread separation at 24°. Unsettled high-angle
 forces leave the precise stall angle open.
 [Finite-wing results and contours](finite_wing/README.md).
 
-For the coarse 25 m disk at 12°, lift reached 1.25473 versus 1.2546
-measured, while drag reached 0.03095 versus 0.01297 measured. Forces
-settled before all equation residuals met their targets. The denser grids
-are needed to assess how much the coefficients and separation depend on
-this local refinement. [Disk results](disk/results.csv) · [Comparison criteria](disk/criteria.md).
+On the 25 m disk at 12°, refining from 485,477 to 2,308,131 cells reduced
+drag from 0.03095 to 0.02375 against 0.01297 measured. At 17.13°, the coarse
+disk gave lift 0.75061 and drag 0.17919 against 1.62101 and 0.02516 measured.
+The 14,114,199-cell steady run was saved and stopped at iteration 1,436
+with unsettled forces. The final 75 iterations averaged lift 1.78929 and
+drag 0.32216. These are checkpoint values. The study closed without a
+validated stall angle, stall drag, or demonstration of grid independence.
+[Disk results](disk/results.csv) · [17.13° checkpoint and force histories](disk/stall-17p13/README.md).
 
 ## Reproduce the rectangular section
 

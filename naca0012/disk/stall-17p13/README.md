@@ -7,6 +7,8 @@ This single incidence tests the section at the measured peak-lift region at Re =
 | Coarse | 485,477 | 2,000 | 0.75061 | -53.7% | 0.179194 | +612.2% | Yes | No |
 | Fine | 14,114,199 | 1,436 | 1.78929 | +10.4% | 0.322159 | +1180.3% | No | No |
 
+The fine run was stopped and saved at iteration 1,436 when the study was closed. Its last-window averages are an unsettled checkpoint.
+
 Coefficients are the final 75 steady SIMPLE iterations. Stability also checks the preceding 75 iterations and the final range. The section comparison uses ±5% for lift and ±10% for drag. The tested incidence alone cannot locate the CFD maximum-lift angle. [Force history and convergence criteria](../criteria.md).
 
 The case uses the archived 25 m disk, OpenFOAM Foundation 14, steady fully turbulent SST, 88.6531 m/s freestream, and 1 m² reference area. The velocity and force axes rotate together. The wall forces include both pressure and viscous contributions. [Mesh inputs and solver settings](../README.md).
