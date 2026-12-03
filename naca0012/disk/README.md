@@ -10,21 +10,30 @@ This stationary section has a 1 m chord and spans two symmetry planes at z = −
 | Medium | 2,308,131 | 1.64 | 7.77 | 7.40 | 0.0997 | 9.82 |
 | Fine | 14,114,199 | 0.84 | 3.84 | 3.70 | 0.1000 | 10.00 |
 
-Spacing is the median square root of upper-wall face area within fixed chord regions. The layer medians are measured wall-normal distances. Native generation used 15 s, 137 s and 611 s respectively. All three passed regular OpenFOAM 14 `checkMesh`. All three flagged five categories in `-allGeometry -allTopology`: low face-tet quality, low cell determinant, concave cells, small face interpolation weights and low face volume ratio. The fine mesh had maximum non-orthogonality 77.33° and skewness 3.325.
+Spacing is the median square root of upper-wall face area within fixed chord regions. The layer medians are measured wall-normal distances. At fine-grid midspan near x/c = 0.005, the first layer measures 0.100 mm on both walls, but the 14-layer stack reaches just 2.89 mm on the upper wall and 1.44 mm on the lower against a 10 mm target. Native generation used 15 s, 137 s and 611 s respectively. All three passed regular OpenFOAM 14 `checkMesh`. All three flagged five categories in `-allGeometry -allTopology`: low face-tet quality, low cell determinant, concave cells, small face interpolation weights and low face volume ratio. The fine mesh had maximum non-orthogonality 77.33° and skewness 3.325.
 
 The two planes have disjoint vertex sets, with maximum out-of-plane errors below 4 × 10⁻¹³ m. The cylinder radius lies between 24.9957 and 25.0000 m on all grids. Local airfoil-rim discrepancies are larger than the plane error. The maximum symmetry-rim Hausdorff distances across the pair are 8.24, 2.86 and 2.19 mm. The mesh image, source-overlay, and measured spacing show where this matters. [Grid detail](../comparison/grid/README.md) and [machine-readable checks](mesh-results.json).
 
 ## Matched-incidence CFD
 
-The table contains 3 completed native runs. Coefficients are means over the final 75 iterations. The drag difference uses the tripped section measurement at the same incidence. A dash in the x/c column means the trailing-edge reversal criterion was unresolved.
+The table contains 4 completed native runs. Coefficients are means over the final 75 iterations. The drag difference uses the tripped section measurement at the same incidence. A dash in the x/c column means the trailing-edge reversal criterion was unresolved.
 
 | Incidence | Grid | Steps | CL | CD | Pressure CD | Viscous CD | CD vs tunnel | Midspan reversal x/c | Force window |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 8° | Coarse | 660 | 0.86311 | 0.018319 | 0.012321 | 0.005998 | +83.4% | — | Stable |
 | 12° | Coarse | 1,309 | 1.25473 | 0.030950 | 0.025452 | 0.005498 | +138.6% | 0.98 | Stable |
 | 12° | Medium | 1,527 | 1.26282 | 0.023747 | 0.018200 | 0.005547 | +83.1% | — | Stable |
 | 16° | Coarse | 1,077 | 0.88949 | 0.144635 | 0.140455 | 0.004180 | +593.7% | — | Stable |
 
 The [coefficient table](results.csv) includes the force-window shifts and ranges, initial equation residuals, measured y⁺, and native solver stop verdict. The [run records](records/) include complete force histories and endpoint shear, wake and pressure-drag measurements. The [wind-tunnel reference](../comparison/README.md) gives the sources and comparison conditions.
+
+### Spanwise separation at 16°
+
+The supplied section and its two end conditions permit a spanwise-uniform solution. The table compares the area in chordwise reverse shear on each span half and on the central ±0.15 m band. A strongly one-sided state requires the full span to interpret its integrated loads.
+
+| Grid | Negative half | Positive half | Midspan band |
+| --- | ---: | ---: | ---: |
+| Coarse | 82.81% | 0.41% | 32.75% |
 
 ## Reproduce
 

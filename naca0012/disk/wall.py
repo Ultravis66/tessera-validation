@@ -35,6 +35,43 @@ def patch_values(path, name, count, components):
     return np.frombuffer(raw, dtype, count=n, offset=m.end()).reshape(count, components)
 
 
+def spanwise_reversal(centres, area, usable, reverse):
+    """Use equal span stripes to expose separated pockets hidden by a band mean."""
+    x = centres[usable, 0]
+    z = centres[usable, 2]
+    x_edges = np.linspace(0.02, 1, 50)
+    z_edges = np.linspace(-0.5, 0.5, 11)
+    # Tiny projection differences at the two symmetry planes are roundoff.
+    z = np.clip(z, -0.5, 0.5)
+    weights = area[usable]
+    measured, _, _ = np.histogram2d(z, x, bins=(z_edges, x_edges), weights=weights)
+    reversed_area, _, _ = np.histogram2d(
+        z, x, bins=(z_edges, x_edges), weights=weights * reverse[usable]
+    )
+    out = []
+    for i, (total, rev) in enumerate(zip(measured, reversed_area)):
+        fraction = np.divide(rev, total, out=np.zeros_like(rev), where=total > 0)
+        onset = None
+        for j in range(len(total) - 1, -1, -1):
+            if total[j] == 0 or fraction[j] < 0.5:
+                break
+            onset = round(float(x_edges[j]), 4)
+        out.append(
+            {
+                "z0_over_c": round(float(z_edges[i]), 3),
+                "z1_over_c": round(float(z_edges[i + 1]), 3),
+                "sampled_area_m2": float(total.sum()),
+                "reversed_area_m2": float(rev.sum()),
+                "reversed_area_pct": (
+                    float(100 * rev.sum() / total.sum()) if total.sum() > 0 else None
+                ),
+                "trailing_reversal_start_xc": onset,
+                "unpopulated_bins": int((total == 0).sum()),
+            }
+        )
+    return out
+
+
 def summarize(case, tessera):
     sys.path.insert(0, str(tessera / "tools/summary"))
     from surface_fidelity import read_faces_flat, read_list
@@ -105,6 +142,7 @@ def summarize(case, tessera):
         fore_midspan_signed_Cf=average(cf, calibration),
         minimum_bin_area_m2=min(b["sampled_area_m2"] for b in bins),
     )
+    result["spanwise_upper_reversal"] = spanwise_reversal(cen, area, usable, reverse)
     from pressure import regions
 
     result["endpoint_pressure_drag"] = regions(

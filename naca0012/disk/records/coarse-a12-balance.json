@@ -1,5 +1,5 @@
 {
-  "case": "/root/test_box/naca_disk_grid_JNnaM3/coarse-a12",
+  "case": "coarse-a12",
   "time": "1309",
   "bodyPatches": [
     "upper",
