@@ -16,12 +16,13 @@ The two planes have disjoint vertex sets, with maximum out-of-plane errors below
 
 ## Matched-incidence CFD
 
-The table contains 2 completed native runs. Coefficients are means over the final 75 iterations. The drag difference uses the tripped section measurement at the same incidence. A dash in the x/c column means the trailing-edge reversal criterion was unresolved.
+The table contains 3 completed native runs. Coefficients are means over the final 75 iterations. The drag difference uses the tripped section measurement at the same incidence. A dash in the x/c column means the trailing-edge reversal criterion was unresolved.
 
 | Incidence | Grid | Steps | CL | CD | Pressure CD | Viscous CD | CD vs tunnel | Midspan reversal x/c | Force window |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | 12° | Coarse | 1,309 | 1.25473 | 0.030950 | 0.025452 | 0.005498 | +138.6% | 0.98 | Stable |
 | 12° | Medium | 1,527 | 1.26282 | 0.023747 | 0.018200 | 0.005547 | +83.1% | — | Stable |
+| 16° | Coarse | 1,077 | 0.88949 | 0.144635 | 0.140455 | 0.004180 | +593.7% | — | Stable |
 
 The [coefficient table](results.csv) includes the force-window shifts and ranges, initial equation residuals, measured y⁺, and native solver stop verdict. The [run records](records/) include complete force histories and endpoint shear, wake and pressure-drag measurements. The [wind-tunnel reference](../comparison/README.md) gives the sources and comparison conditions.
 
