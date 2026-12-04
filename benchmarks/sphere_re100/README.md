@@ -8,6 +8,10 @@ Drag: Schiller-Naumann correlation Cd = 24/Re (1 + 0.15 Re^0.687) = 1.093, withi
 
 *Configuration `d64_bl`, final saved result. Left: streamwise velocity and streamlines on the mid-plane: the ring eddy. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
 
+![3D view: the sphere with its surface mesh and the streamwise velocity on the mid-plane](images/view3d.png)
+
+*3D view: the sphere with its surface mesh and the streamwise velocity on the mid-plane.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [d32](results/d32.json) | 54,552 | Cd 1.0837, wake_L_over_D 0.80035 |

@@ -8,6 +8,10 @@ Drag coefficient about 0.120 at zero incidence and Re 1000 in several numerical 
 
 *Configuration `c128`, final saved result. Left: speed. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
 
+![3D view: the section with its surface mesh and the speed on one end plane](images/view3d.png)
+
+*3D view: the section with its surface mesh and the speed on one end plane.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [c128](results/c128.json) | 553,135 | Cd 0.11972, Cl -4.9208e-05 |

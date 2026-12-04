@@ -8,6 +8,10 @@ Quasi-one-dimensional isentropic flow (Anderson, Modern Compressible Flow, ch. 5
 
 *Configuration `h010`, final saved result. Left: Mach number on the mid-plane. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
 
+![3D view: the lower half of the wall with its surface mesh and the Mach number on the mid-plane](images/view3d.png)
+
+*3D view: the lower half of the wall with its surface mesh and the Mach number on the mid-plane.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [h010](results/h010.json) | 47,004 | mass_flow 8.4016, throat_mach 0.3588, throat_p_over_p0 0.91465 |

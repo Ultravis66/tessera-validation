@@ -8,6 +8,10 @@ Hagen-Poiseuille (exact): dp/dx = 32 mu U / D^2, u_max = 2 U.
 
 *Configuration `h16`, final saved result. Left: axial velocity on the mid-plane; the radial scale is stretched 6 times. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
 
+![3D view: the lower half of the first 80 mm of pipe wall with its surface mesh and the axial velocity on the mid-plane](images/view3d.png)
+
+*3D view: the lower half of the first 80 mm of pipe wall with its surface mesh and the axial velocity on the mid-plane.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [h12](results/h12.json) | 61,984 | dpdx 0.39812, u_max 0.0098113, u_bulk 0.0049949 |

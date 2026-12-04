@@ -8,6 +8,10 @@ NASA Turbulence Modeling Resource (TMR), 2D NACA 0012 validation case, SST: CFL3
 
 *Configuration `a08_cut_tri`, final saved result. Left: speed. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
 
+![3D view: the section with its surface mesh and the speed on one end plane](images/view3d.png)
+
+*3D view: the section with its surface mesh and the speed on one end plane.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [a00](results/a00.json) | 367,558 | Cl 0.00013754, Cd 0.0080575 |

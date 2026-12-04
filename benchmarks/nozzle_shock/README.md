@@ -8,6 +8,10 @@ Quasi-one-dimensional isentropic flow with a normal shock (Anderson, Modern Comp
 
 *Configuration `h005`, final saved result. Left: Mach number on the mid-plane. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
 
+![3D view: the lower half of the wall with its surface mesh and the Mach number on the mid-plane](images/view3d.png)
+
+*3D view: the lower half of the wall with its surface mesh and the Mach number on the mid-plane.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [h005](results/h005.json) | 404,768 | mass_flow 14.62, shock_area_ratio 1.4923, exit_p_over_p0 0.7057 |
