@@ -6,7 +6,7 @@ Isolated rotor, 100 % speed: NASA "rotor 37 exp data.xlsx" (r37_map.dat, Turbule
 | --- | --- |
 | ![Relative Mach number on blade-to-blade surfaces](images/flow.png) | ![The mesh in the tip gap](images/mesh.png) |
 
-*Relative Mach number at 10, 50 and 90 % span (left) and the mesh across the 0.356 mm tip gap (right). The mesh, the flow pictures and the full comparison are in the [Rotor 37 repository](https://github.com/Ultravis66/NASA-Rotor37-turbomachinery-tessera/tree/main/tessera).*
+*Relative Mach number at 10, 50 and 90 % span (left) and the mesh across the 0.356 mm tip gap (right). The mesh, the flow pictures, the speed-line plot with all ten attempted points and the tip-leakage check are in the [Rotor 37 repository](https://github.com/Ultravis66/NASA-Rotor37-turbomachinery-tessera/tree/main/tessera).*
 
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
@@ -24,12 +24,8 @@ python3 -B tools/validation/runner.py rotor37 layers_edges --root "$HOME/tessera
 
 [Case definition and comparison method](https://github.com/Ultravis66/tessera/blob/0eee44914e1239471f799d1dce754a86ad581662/tests/validation/cases/rotor37.py)
 
-[Rotor 37 mesh, flow fields and speed line](https://github.com/Ultravis66/NASA-Rotor37-turbomachinery-tessera/tree/main/tessera)
-
 ## Inspect the mesh and flow
 
 [Download the mesh and settled 110 kPa field](https://github.com/Ultravis66/tessera-validation/releases/download/rotor37-tip-layers-v1/rotor37-tip-layers-4693.zip), extract the folder, and open `rotor37.foam` in ParaView. Select time **4693**. For the mesh select **Surface With Edges**. For the solution select pressure `p`, velocity magnitude `U` or temperature `T`. The five native mesh files match the speed-line mesh byte for byte. This viewing field is from the companion choke-only calculation.
-
-[Detailed speed line, all ten attempted points and the convergence limits](https://github.com/Ultravis66/NASA-Rotor37-turbomachinery-tessera/tree/main/tessera).
 
 Download integrity (SHA-256) `3cf7a2adb3e11a83bc88167040d4e725eac1d12e19858f838a7bff96a129f3ed`.
