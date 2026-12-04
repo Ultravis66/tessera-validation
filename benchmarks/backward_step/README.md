@@ -2,6 +2,12 @@
 
 NASA Turbulence Modeling Resource, "2DBFS: 2D Backward Facing Step" (tmbwg.github.io/turbmodels/backstep_val.html, SST and SA results pages, grids page): geometry and boundaries from its grid and map files, Re_H 36 000, CFL3D SST and SA results (second-finest grid), measurements of Driver and Seegmiller (AIAA J. 23(2) 1985; reattachment x/H 6.26 +- 0.10). Graded against CFL3D SST: reattachment 6.54 H (its Cf file; the page says "near 6.50") within 0.35 H; RMS Cf within 2.5e-4 and RMS Cp within 0.02 at the measured stations (CFL3D SST itself against the measurements: 2.3e-4 and 0.018). Copies in tests/validation/data/backward_step.
 
+| Flow | Mesh |
+| --- | --- |
+| ![Backward-facing step, Re_H 36,000: streamwise velocity and streamlines: the recirculation behind the step](images/flow.png) | ![Backward-facing step, Re_H 36,000: the mesh](images/mesh.png) |
+
+*Configuration `res_fine`, final saved result. Left: streamwise velocity and streamlines: the recirculation behind the step. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [res_coarse](results/res_coarse.json) | 149,850 | reattach_x 6.4527, cf_rms 0.00015277, cp_rms 0.013297 |

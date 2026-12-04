@@ -2,6 +2,12 @@
 
 Isolated rotor, 100 % speed: NASA "rotor 37 exp data.xlsx" (r37_map.dat, Turbulence Modeling Resource, from Suder NASA TM-107310); choking flow 20.93 kg/s (Suder TM-107310 p. 59); stations 4.19 cm upstream and 10.67 cm downstream of the hub leading edge (Chima NASA/TM-2009-215520 p. 2); tolerances from the measurement uncertainty (Suder TM-107310 pp. 28-29) and the blind-test scatter (Chima p. 3: pressure ratio nearly 10 %, efficiency about 6 points). Files and checksums: tests/validation/data/rotor37/SOURCES.txt.
 
+| Flow | Mesh |
+| --- | --- |
+| ![Relative Mach number on blade-to-blade surfaces](images/flow.png) | ![The mesh in the tip gap](images/mesh.png) |
+
+*Relative Mach number at 10, 50 and 90 % span (left) and the mesh across the 0.356 mm tip gap (right). The mesh, the flow pictures and the full comparison are in the [Rotor 37 repository](https://github.com/Ultravis66/NASA-Rotor37-turbomachinery-tessera/tree/main/tessera).*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [layers_edges](results/layers_edges.json) | 1,296,963 | chokeMassFlow 20.922, PR98 2.0633, eta98 0.84912 |

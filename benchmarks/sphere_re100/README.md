@@ -2,6 +2,12 @@
 
 Drag: Schiller-Naumann correlation Cd = 24/Re (1 + 0.15 Re^0.687) = 1.093, within 2-3 % of experiments (Roos & Willmarth 1971) and of resolved simulations (Johnson & Patel 1999: 1.08). Wake length L/D = 0.88 (Johnson & Patel 1999; Taneda 1956: 0.86).
 
+| Flow | Mesh |
+| --- | --- |
+| ![Sphere, Re 100: streamwise velocity and streamlines on the mid-plane: the ring eddy](images/flow.png) | ![Sphere, Re 100: the mesh](images/mesh.png) |
+
+*Configuration `d64_bl`, final saved result. Left: streamwise velocity and streamlines on the mid-plane: the ring eddy. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [d32](results/d32.json) | 54,552 | Cd 1.0837, wake_L_over_D 0.80035 |

@@ -2,6 +2,12 @@
 
 Drag Cd = 1.52 (Dennis & Chang 1970: 1.522; Fornberg 1980: 1.498; Tritton 1959 measured 1.59). Eddy length L/D = 2.25 (Dennis & Chang 2.345, Coutanceau & Bouard 1977 measured 2.13).
 
+| Flow | Mesh |
+| --- | --- |
+| ![Cylinder, Re 40: streamwise velocity and streamlines: the steady pair of eddies](images/flow.png) | ![Cylinder, Re 40: the mesh](images/mesh.png) |
+
+*Configuration `d40`, final saved result. Left: streamwise velocity and streamlines: the steady pair of eddies. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [d20](results/d20.json) | 101,196 | Cd 1.5392, eddy_L_over_D 2.3359 |

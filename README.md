@@ -1,25 +1,29 @@
 # Tessera validation
 
-[**NASA Rotor 37**](https://github.com/Ultravis66/NASA-Rotor37-turbomachinery-tessera) · [Design-speed measurements and case inputs](benchmarks/rotor37/) · [Download the 1.297M-cell mesh and settled flow](https://github.com/Ultravis66/tessera-validation/releases/download/rotor37-tip-layers-v1/rotor37-tip-layers-4693.zip)
+Each benchmark below has its own page with pictures of the flow and the mesh, the measured results, the comparison criteria, the archived OpenFOAM inputs and the command to reproduce it. Click a picture or a name. A benchmark is listed when at least one configuration met all of its criteria; the number on the right counts those configurations.
 
-[![Measured and computed design-speed characteristics](benchmarks/rotor37/speedline.png)](https://github.com/Ultravis66/NASA-Rotor37-turbomachinery-tessera/tree/main/tessera)
+| | Benchmark | Checked against the reference | Passing configurations |
+| --- | --- | --- | ---: |
+| [<img src="benchmarks/backward_step/images/flow.png" width="230" alt="Backward-facing step, Re_H 36,000 (k-omega SST)">](benchmarks/backward_step/) | [**Backward-facing step, Re_H 36,000 (k-omega SST)**](benchmarks/backward_step/) | Reattachment length, wall pressure and friction | 3 |
+| [<img src="benchmarks/cylinder_re40/images/flow.png" width="230" alt="Cylinder, Re 40 (laminar, steady)">](benchmarks/cylinder_re40/) | [**Cylinder, Re 40 (laminar, steady)**](benchmarks/cylinder_re40/) | Drag and eddy length | 11 |
+| [<img src="benchmarks/cylinder_re100/images/flow.png" width="230" alt="Cylinder, Re 100 (vortex shedding)">](benchmarks/cylinder_re100/) | [**Cylinder, Re 100 (vortex shedding)**](benchmarks/cylinder_re100/) | Mean drag and shedding frequency | 4 |
+| [<img src="benchmarks/dam_break/images/flow.png" width="230" alt="Dam break (two fluids, free surface)">](benchmarks/dam_break/) | [**Dam break (two fluids, free surface)**](benchmarks/dam_break/) | Front speed and water volume | 3 |
+| [<img src="benchmarks/flat_plate/images/flow.png" width="230" alt="Laminar flat plate (Blasius)">](benchmarks/flat_plate/) | [**Laminar flat plate (Blasius)**](benchmarks/flat_plate/) | Wall friction | 9 |
+| [<img src="benchmarks/tmr_flat_plate/images/flow.png" width="230" alt="Turbulent flat plate (NASA TMR, k-omega SST)">](benchmarks/tmr_flat_plate/) | [**Turbulent flat plate (NASA TMR, k-omega SST)**](benchmarks/tmr_flat_plate/) | Skin friction and velocity profile | 2 |
+| [<img src="benchmarks/lid_cavity/images/flow.png" width="230" alt="Lid-driven cavity, Re 100, 400 and 1000">](benchmarks/lid_cavity/) | [**Lid-driven cavity, Re 100, 400 and 1000**](benchmarks/lid_cavity/) | Centreline velocity profiles | 11 |
+| [<img src="benchmarks/pipe_laminar/images/flow.png" width="230" alt="Laminar pipe flow, Re 100">](benchmarks/pipe_laminar/) | [**Laminar pipe flow, Re 100**](benchmarks/pipe_laminar/) | Pressure gradient and velocity profile | 9 |
+| [<img src="benchmarks/sphere_re100/images/flow.png" width="230" alt="Sphere, Re 100 (laminar, steady)">](benchmarks/sphere_re100/) | [**Sphere, Re 100 (laminar, steady)**](benchmarks/sphere_re100/) | Drag and recirculation length | 7 |
+| [<img src="benchmarks/naca0012_re1000/images/flow.png" width="230" alt="NACA 0012, Re 1000 (laminar)">](benchmarks/naca0012_re1000/) | [**NACA 0012, Re 1000 (laminar)**](benchmarks/naca0012_re1000/) | Zero-incidence drag and near-zero lift | 2 |
+| [<img src="benchmarks/naca0012_sweep/images/flow.png" width="230" alt="NACA 0012, Re 6 million, 0 to 16 degrees">](benchmarks/naca0012_sweep/) | [**NACA 0012, Re 6 million, 0 to 16 degrees**](benchmarks/naca0012_sweep/) | Lift and drag at selected angles | 7 |
+| [<img src="naca0012/comparison/grid/fine-midspan.png" width="230" alt="NACA 0012 section in the 50 m disk">](benchmarks/naca0012_disk/) | [**NACA 0012 section in the 50 m disk**](benchmarks/naca0012_disk/) | Lift and drag at 0 degrees | 1 |
+| [<img src="benchmarks/nozzle_subsonic/images/flow.png" width="230" alt="Venturi, subsonic compressible">](benchmarks/nozzle_subsonic/) | [**Venturi, subsonic compressible**](benchmarks/nozzle_subsonic/) | Mass flow and throat conditions | 2 |
+| [<img src="benchmarks/nozzle_shock/images/flow.png" width="230" alt="Nozzle with a normal shock (inviscid)">](benchmarks/nozzle_shock/) | [**Nozzle with a normal shock (inviscid)**](benchmarks/nozzle_shock/) | Mass flow, shock position and exit pressure | 6 |
+| [<img src="benchmarks/ramp_mach2/images/flow.png" width="230" alt="Mach 2 compression ramp, 10 degrees (inviscid)">](benchmarks/ramp_mach2/) | [**Mach 2 compression ramp, 10 degrees (inviscid)**](benchmarks/ramp_mach2/) | Shock angle and pressure rise | 17 |
+| [<img src="benchmarks/sphere_mach3/images/flow.png" width="230" alt="Sphere at Mach 3 (inviscid)">](benchmarks/sphere_mach3/) | [**Sphere at Mach 3 (inviscid)**](benchmarks/sphere_mach3/) | Bow-shock stand-off and stagnation pressure | 8 |
+| [<img src="benchmarks/sajben_diffuser/images/flow.png" width="230" alt="Sajben transonic diffuser">](benchmarks/sajben_diffuser/) | [**Sajben transonic diffuser**](benchmarks/sajben_diffuser/) | Shock position and wall pressures | 4 |
+| [<img src="benchmarks/rotor37/images/flow.png" width="230" alt="NASA Rotor 37 at design speed">](benchmarks/rotor37/) | [**NASA Rotor 37 at design speed**](benchmarks/rotor37/) | Choking mass flow, pressure ratio and efficiency near choke | 1 |
 
-Browse the [passing benchmark cases](benchmarks/) for results, archived inputs, criteria and commands to reproduce each run. The [NACA 0012](naca0012/) and [normal-shock nozzle](nozzle_shock/) have additional detailed studies. A passing family has at least one configuration that met all of its criteria.
-
-| Benchmark family | Quantities checked on passing configurations |
-| --- | --- |
-| Laminar flat plate and pipe | Blasius wall friction, pipe pressure gradient and velocity profile |
-| Lid-driven cavity | Centreline velocity profiles |
-| Cylinder at Re 40 and Re 100 | Steady drag and wake length at 40, mean drag and shedding frequency at 100 |
-| Sphere at Re 100 | Drag and recirculation length |
-| NACA 0012 at Re 1,000 | Zero-incidence drag and near-zero lift, against a loose numerical reference |
-| NACA 0012 at Re 6 million | Lift and drag at selected incidences and settings. [Detailed scope](naca0012/) |
-| Turbulent flat plate and backward-facing step | Skin friction and velocity profile on the plate, reattachment and wall distributions on the step |
-| Subsonic Venturi and inviscid shock nozzle | Mass flow and throat conditions in the Venturi, mass flow, shock and exit pressure in the nozzle |
-| Mach 2 ramp and Mach 3 sphere | Shock angle and pressure rise on the ramp, bow-shock standoff and stagnation pressure on the sphere |
-| Sajben transonic diffuser | Shock positions and wall pressures |
-| Dam break | Front speed and water volume |
-| NASA Rotor 37 at design speed | Choking mass flow, pressure ratio and efficiency near choke on the recorded passing setup |
+The [NACA 0012](naca0012/) and [normal-shock nozzle](nozzle_shock/) have additional detailed studies, and the full Rotor 37 comparison with its mesh and flow pictures is in the [Rotor 37 repository](https://github.com/Ultravis66/NASA-Rotor37-turbomachinery-tessera/tree/main/tessera). A passing configuration applies only to the conditions and comparison quantities in its record.
 
 Three benchmark families missed at least one required target on every scored variant in that campaign. The turbulent pipe at Re 100,000 missed the centreline-to-bulk velocity ratio. The NASA TMR channel bump missed skin-friction targets. The marine propeller missed the combined thrust and torque targets against independent CFD results.
 

@@ -2,6 +2,12 @@
 
 Strouhal number 0.164-0.166 (Williamson 1996, measured; numerical 0.164-0.167). Mean drag Cd = 1.33-1.35 (Park et al. 1998: 1.33; Braza et al. 1986: 1.36).
 
+| Flow | Mesh |
+| --- | --- |
+| ![Cylinder, Re 100: speed at one instant: the vortex street](images/flow.png) | ![Cylinder, Re 100: the mesh](images/mesh.png) |
+
+*Configuration `d40`, final saved result. Left: speed at one instant: the vortex street. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [d20](results/d20.json) | 155,180 | strouhal 0.16675, Cd_mean 1.3677 |

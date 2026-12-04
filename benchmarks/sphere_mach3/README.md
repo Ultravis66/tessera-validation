@@ -2,6 +2,12 @@
 
 Stand-off: Billig (1967) correlation for spheres, delta/R = 0.143 exp(3.24/M^2) -> delta/D = 0.1026 at Mach 3 (experiments scatter about 5 %). Stagnation pressure: normal shock + isentropic compression (Rayleigh pitot formula), p0_2/p_inf = 12.06.
 
+| Flow | Mesh |
+| --- | --- |
+| ![Sphere at Mach 3: Mach number on the mid-plane: the bow shock](images/flow.png) | ![Sphere at Mach 3: the mesh](images/mesh.png) |
+
+*Configuration `d35_full_second`, final saved result. Left: Mach number on the mid-plane: the bow shock. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [d25_full](results/d25_full.json) | 300,796 | standoff_over_D 0.10813, p_stag_over_p_inf 11.951 |

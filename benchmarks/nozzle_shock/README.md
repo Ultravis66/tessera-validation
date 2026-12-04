@@ -2,6 +2,12 @@
 
 Quasi-one-dimensional isentropic flow with a normal shock (Anderson, Modern Compressible Flow, ch. 5): choked mass flow 0.04042 p0 A*/sqrt(T0) = 14.67 kg/s; shock at A/A* = 1.5 for pb/p0 = 0.7057. The real (axisymmetric) flow differs from quasi-1D by curvature effects of about 1 %.
 
+| Flow | Mesh |
+| --- | --- |
+| ![Nozzle with a normal shock: Mach number on the mid-plane](images/flow.png) | ![Nozzle with a normal shock: the mesh](images/mesh.png) |
+
+*Configuration `h005`, final saved result. Left: Mach number on the mid-plane. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [h005](results/h005.json) | 404,768 | mass_flow 14.62, shock_area_ratio 1.4923, exit_p_over_p0 0.7057 |

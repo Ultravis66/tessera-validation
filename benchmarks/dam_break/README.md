@@ -2,6 +2,12 @@
 
 Mean front speed for t* > 1: 1.69 sqrt(gH) (Martin and Moyce 1952, H = 114 mm, as tabulated by Lobovsky, Botia-Vera, Castellana, Mas-Soler and Souto-Iglesias 2014, J. Fluids Struct. 48, 407-434, Table 1; arXiv 1308.0115). Upper bound of any dam-break front: 2 sqrt(gH) (Ritter's shallow-water solution). Volume of water: constant (to 1e-5 of itself).
 
+| Flow | Mesh |
+| --- | --- |
+| ![Dam break: water fraction at 0.3 s](images/flow.png) | ![Dam break: the mesh](images/mesh.png) |
+
+*Configuration `a40`, final saved result. Left: water fraction at 0.3 s. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [a10](results/a10.json) | 2,652 | front_speed 1.4838, volume_change 8.4162e-07 |

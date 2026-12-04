@@ -2,6 +2,12 @@
 
 Exact oblique-shock relations (NACA Report 1135): Mach 2, 10 degrees -> shock angle 39.31 degrees, p2/p1 = 1.7066.
 
+| Flow | Mesh |
+| --- | --- |
+| ![Mach 2 compression ramp, 10 degrees: Mach number: the oblique shock](images/flow.png) | ![Mach 2 compression ramp, 10 degrees: the mesh](images/mesh.png) |
+
+*Configuration `h0075`, final saved result. Left: Mach number: the oblique shock. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [h0075](results/h0075.json) | 199,156 | p2_over_p1 1.7068, shock_angle 39.431 |

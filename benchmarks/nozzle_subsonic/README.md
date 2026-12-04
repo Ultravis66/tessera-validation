@@ -2,6 +2,12 @@
 
 Quasi-one-dimensional isentropic flow (Anderson, Modern Compressible Flow, ch. 5), computed from pb/p0 and the area ratios.
 
+| Flow | Mesh |
+| --- | --- |
+| ![Venturi, subsonic: Mach number on the mid-plane](images/flow.png) | ![Venturi, subsonic: the mesh](images/mesh.png) |
+
+*Configuration `h010`, final saved result. Left: Mach number on the mid-plane. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [h010](results/h010.json) | 47,004 | mass_flow 8.4016, throat_mach 0.3588, throat_p_over_p0 0.91465 |

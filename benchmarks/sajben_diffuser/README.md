@@ -2,6 +2,12 @@
 
 Measurements: NASA Glenn NPARC Alliance Validation Archive, "Sajben Transonic Diffuser" (https://www.grc.nasa.gov/www/wind/valid/transdif/transdif.html; conditions Table 1; walls lower.pts, upper.pts) and its Study #2 (transdif02: sajwpres.data, sajspres.data, Bogar, Sajben and Kroutil, AIAA J. 21(9) 1983). Tolerances from the archive's own RANS results (Study #3, WIND SA and SST: shock within -0.04 to +0.18 h*, RMS p/p0 0.010 to 0.027) and Study #2 (SST shock three grid points, 0.24 h*, upstream on the strong case). Copies in tests/validation/data/sajben_diffuser.
 
+| Flow | Mesh |
+| --- | --- |
+| ![Sajben transonic diffuser, weak shock: Mach number; the vertical scale is stretched 2.5 times](images/flow.png) | ![Sajben transonic diffuser, weak shock: the mesh](images/mesh.png) |
+
+*Configuration `weak_h0009_bl_ausm`, final saved result. Left: Mach number; the vertical scale is stretched 2.5 times. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [strong_h00125_bl_ausm](results/strong_h00125_bl_ausm.json) | 139,395 | shock_x_bottom 2.2292, shock_x_top 2.0089, p_rms_bottom 0.016135, p_rms_top 0.023976 |

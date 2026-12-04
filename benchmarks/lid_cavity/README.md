@@ -2,6 +2,12 @@
 
 Ghia, Ghia and Shin, J. Comput. Phys. 48 (1982) 387-411, Tables I and II, as reproduced in two independent files that agree to one value (I. Pribec, GitHub gists ghiau.txt and ghiav.txt; Oceananigans.jl validation script); copies and checksums in tests/validation/data/lid_cavity. Tolerances from the difference between Ghia and Erturk, Corke and Gokcol (2005) at Re 1000 (u on the vertical centreline, from the Lethe CFD code's examples): RMS 0.0039, largest 0.0056 of the lid speed; allowed: RMS 0.01, largest 0.02. The primary vortex centre (Ghia Table V) could not be fetched from a source and is not compared.
 
+| Flow | Mesh |
+| --- | --- |
+| ![Lid-driven cavity, Re 1000: speed and streamlines (the lid moves to the right)](images/flow.png) | ![Lid-driven cavity, Re 1000: the mesh](images/mesh.png) |
+
+*Configuration `re1000_twod128`, final saved result. Left: speed and streamlines (the lid moves to the right). Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [re1000_twod128](results/re1000_twod128.json) | 15,876 | u_rms 0.0050202, u_max 0.0087589, v_rms 0.0015393, v_max 0.0026034 |

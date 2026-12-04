@@ -2,6 +2,12 @@
 
 NASA Turbulence Modeling Resource, "2D Zero Pressure Gradient Flat Plate" (verification case pages flatplate.html and flatplate_sst.html, https://tmbwg.github.io/turbmodels/): CFL3D SST-Vm on the finest 545 x 385 grid, Cf 2.6909e-3 at x = 0.97 (FUN3D 2.6905e-3); skin friction along the plate (cf_plate_sstv.dat) and u+ at x = 0.97008 (flatplate_u+y+_sstv.dat). Tolerances from the same pages: the two codes' scatter, their grid convergence (cf_convergence_sstv.dat) and the incompressible codes' offset (cf_incomp_results_sstv.dat). Copies in tests/validation/data/tmr_flat_plate.
 
+| Flow | Mesh |
+| --- | --- |
+| ![Turbulent flat plate (NASA TMR): streamwise velocity; the vertical scale is stretched 12 times](images/flow.png) | ![Turbulent flat plate (NASA TMR): the mesh](images/mesh.png) |
+
+*Configuration `res_xfine_y02`, final saved result. Left: streamwise velocity; the vertical scale is stretched 12 times. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [res_xfine_y02](results/res_xfine_y02.json) | 169,190 | Cf_x097 0.0027032, Cf_rms 0.023998, uplus_rms_x097 0.016044 |

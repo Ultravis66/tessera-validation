@@ -2,6 +2,12 @@
 
 Blasius solution: Cf = 0.664 / sqrt(Re_x).
 
+| Flow | Mesh |
+| --- | --- |
+| ![Laminar flat plate (Blasius): streamwise velocity; the vertical scale is stretched 12 times](images/flow.png) | ![Laminar flat plate (Blasius): the mesh](images/mesh.png) |
+
+*Configuration `offset`, final saved result. Left: streamwise velocity; the vertical scale is stretched 12 times. Right: a cut through the mesh near the wall. Each cell is drawn with its own value, so the cell sizes show in the flow picture too.*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [legacy](results/legacy.json) | 59,410 | Cf_x04 0.0032263, Cf_x08 0.0024308 |

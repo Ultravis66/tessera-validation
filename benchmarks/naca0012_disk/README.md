@@ -2,6 +2,12 @@
 
 Ladson, NASA TM 4074: NACA 0012 at Re 6 million, tripped, 80, 120 and 180 grit averaged (tests/validation/data/naca0012/CLCD_Ladson_expdata.dat); as naca0012_sweep.
 
+| Flow | Mesh |
+| --- | --- |
+| ![Vortices over the section in the disk](../../naca0012/disk/vortices/disk_q.png) | ![The fine disk mesh at midspan](../../naca0012/comparison/grid/fine-midspan.png) |
+
+*From the [NACA 0012 study](../../naca0012/README.md): vortex surfaces over the section (left) and the fine disk mesh at midspan (right).*
+
 | Passing configuration | Cells | Measured quantities in the archived run |
 | --- | ---: | --- |
 | [a00](results/a00.json) | 2,501,882 | Cl 0.0005906, Cd 0.0080155 |
